@@ -6,8 +6,8 @@ Kod strony grupy **PAKa — Polski Alpinizm Kobiecy**. Stronę zmieniasz, rozmaw
 
 | Co | Adres |
 |---|---|
-| Serwer testowy (Vercel) | **ADRES_SERWERA_TESTOWEGO** |
-| Repozytorium (GitHub) | **ADRES_REPOZYTORIUM** |
+| Serwer testowy (Vercel) | **https://paka-website.vercel.app** |
+| Repozytorium (GitHub) | **https://github.com/michalczech1995/paka-website** |
 | Podgląd na Twoim komputerze | http://localhost:4321 (działa tylko po uruchomieniu podglądu) |
 
 ---

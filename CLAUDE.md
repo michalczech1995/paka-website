@@ -106,6 +106,12 @@ Układ jest na 3 kolumny (środkowa szersza). Przy więcej niż 3 wyjazdach zapr
 - Strona musi działać na telefonie. Po zmianach w układzie sprawdź wąski ekran (każdy komponent ma reguły `@media`).
 - Wiadomości commitów po polsku, krótko, w trybie „co zmieniono”, np. `Dodano uczestniczkę Kasię Nowak`, `Zmieniono termin wyjazdu do Chin`.
 
+## Gdy coś nie działa
+
+- `git push` kończy się błędem `the remote end hung up unexpectedly` (zdarza się przy większych zdjęciach): ponów z większym buforem, np. `git -c http.postBuffer=157286400 push origin praca`.
+- `git push` zgłasza brak uprawnień (403 / permission denied): osoba nie jest zalogowana (`gh auth status`) albo nie przyjęła zaproszenia do repozytorium. Wyjaśnij, co zrobić.
+- Deploy na Vercelu się nie udał: strona na serwerze testowym zostaje w poprzedniej wersji. Sprawdź, czy `npm run build` przechodzi lokalnie. Logi Vercela widzi tylko właściciel projektu (Michał), więc przy niejasnym błędzie zaproponuj, żeby się z nim skontaktować.
+
 ## Czego nie zmieniać bez pytania
 
 - `vercel.json`, `astro.config.mjs`, `package.json`, `.claude/`. Zmiany w nich wpływają na publikację i działanie całego projektu.

@@ -16,3 +16,4 @@ npm-debug.log*
 .idea/
 # lokalne ustawienia Claude Code
 .claude/settings.local.json
+.vercel
