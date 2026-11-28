@@ -1,0 +1,108 @@
+/*
+  Style wspólne dla całej strony.
+  Kolory i fonty są zdefiniowane jako zmienne poniżej — zmiana np. --pink
+  zmienia kolor różowy w każdym miejscu strony.
+  Style konkretnych sekcji są w plikach src/components/*.astro (blok <style>).
+*/
+
+:root {
+  --cream: #efebe7;
+  --cream-2: #e6dfd7;
+  --white: #ffffff;
+  --pink: #d76ca5;
+  --pink-deep: #a8517e;
+  --pink-soft: #f4e1ec;
+  --ink: #2a2422;
+  --ink-soft: #726459;
+  --line: #ddd0c6;
+  --shadow: 0 30px 60px -30px rgba(42, 36, 34, 0.35);
+
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+em { font-style: italic; color: var(--pink); }
+p { margin: 0; }
+a { color: inherit; }
+ul { margin: 0; padding: 0; list-style: none; }
+section { position: relative; }
+
+/* ---------- Mały nagłówek nad tytułem sekcji ---------- */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pink-deep);
+  margin: 0 0 0.9rem;
+}
+.eyebrow.on-dark { color: var(--white); opacity: 0.85; }
+
+/* ---------- Nagłówki sekcji (wycentrowane) ---------- */
+.section-head {
+  padding: clamp(3.2rem, 6vw, 5rem) 24px 2.6rem;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.section-head h2 { font-size: clamp(2rem, 3.6vw, 2.7rem); }
+.section-head p { color: var(--ink-soft); margin-top: 1rem; font-size: 1.02rem; }
+.section-head .eyebrow { margin-bottom: 0.9rem; }
+
+/* ---------- Przyciski ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  padding: 0.95em 1.7em;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-solid { background: var(--pink); color: var(--white); }
+.btn-solid:hover { background: var(--pink-deep); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-ghost:hover { border-color: var(--pink); color: var(--pink-deep); }
+.btn-on-pink { background: var(--white); color: var(--pink-deep); }
+.btn-on-pink:hover { background: var(--ink); color: var(--white); }
+.btn-small { padding: 0.65em 1.3em; font-size: 0.78rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

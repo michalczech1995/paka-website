@@ -1,0 +1,49 @@
+---
+// Szkielet każdej strony: <head> (tytuł, opis, fonty, ikonka) i <body>.
+import '../styles/global.css';
+import ogImage from '../assets/sekcje/hero.jpg';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'PAKa — Polski Alpinizm Kobiecy',
+  description = 'Grupa doświadczonych wspinaczek realizujących wymagające cele górskie w kobiecych zespołach — działa w ramach Polskiego Związku Alpinizmu.',
+} = Astro.props;
+
+const og = await getImage({ src: ogImage, format: 'jpg', width: 600 });
+const ogUrl = new URL(og.src, Astro.site ?? Astro.url).href;
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#d76ca5" />
+
+    <!-- Podgląd linku w social mediach (Facebook, Messenger, WhatsApp itp.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

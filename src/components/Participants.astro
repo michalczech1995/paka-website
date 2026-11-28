@@ -1,0 +1,41 @@
+---
+// Sekcja „Uczestniczki” — siatka kart. Każda karta to jeden plik w src/content/uczestniczki.
+// Kolejność ustala pole `kolejnosc` w plikach.
+import { getCollection } from 'astro:content';
+import ParticipantCard from './ParticipantCard.astro';
+import { odmiana } from '../lib/odmiana';
+
+const osoby = (await getCollection('uczestniczki', ({ data }) => !data.ukryta)).sort(
+  (a, b) => a.data.kolejnosc - b.data.kolejnosc,
+);
+const n = osoby.length;
+---
+
+<section id="uczestniczki">
+  <div class="section-head">
+    <p class="eyebrow">Uczestniczki</p>
+    <h2>{n} {odmiana(n, ['kobieta', 'kobiety', 'kobiet'])}, jeden cel</h2>
+    <p>
+      Różne zawody, różne style wspinania — wspólna determinacja. Kliknij „Czytaj więcej”, żeby poznać pełną
+      historię każdej z nich.
+    </p>
+  </div>
+
+  <div class="grid-people">
+    {osoby.map((osoba) => <ParticipantCard osoba={osoba} />)}
+  </div>
+</section>
+
+<style>
+  .grid-people {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px 4.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.7rem;
+  }
+  @media (max-width: 1080px) { .grid-people { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) { .grid-people { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; } }
+  @media (max-width: 480px) { .grid-people { grid-template-columns: 1fr; } }
+</style>

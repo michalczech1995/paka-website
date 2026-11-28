@@ -1,0 +1,64 @@
+---
+// Pierwsza sekcja strony: duże zdjęcie, logo, hasło i przyciski.
+import { Image } from 'astro:assets';
+import zdjecie from '../assets/sekcje/hero.jpg';
+import logo from '../assets/logo.png';
+---
+
+<section id="hero" class="hero">
+  <div class="hero-media">
+    <Image
+      src={zdjecie}
+      alt="Uczestniczka PAKi wspinająca się na wielkiej ścianie El Capitan w Yosemite"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="hero-content">
+    <Image class="hero-logo" src={logo} alt="PAKa — Polski Alpinizm Kobiecy" width={420} loading="eager" />
+    <p class="eyebrow">Polski Alpinizm Kobiecy</p>
+    <h1>Kobiece zespoły.<br />Ambitne cele.<br /><em>Bez kompromisów.</em></h1>
+    <p class="lead">
+      Grupa doświadczonych wspinaczek realizujących wymagające cele górskie w kobiecych zespołach — działa w
+      ramach Polskiego Związku Alpinizmu.
+    </p>
+    <div class="hero-cta">
+      <a href="#uczestniczki" class="btn btn-ghost">Poznaj zespół</a>
+      <a href="#sponsoring" class="btn btn-solid">Zostań sponsorem</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    min-height: 640px;
+    background: var(--cream);
+  }
+  .hero-media { position: relative; overflow: hidden; min-height: 340px; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 20%; }
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(42, 36, 34, 0.55) 0%, rgba(42, 36, 34, 0) 38%);
+  }
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 4rem clamp(1.6rem, 4vw, 4.2rem);
+  }
+  .hero-content .eyebrow { margin-bottom: 0; }
+  .hero-logo { width: min(210px, 42vw); height: auto; }
+  .hero-content h1 { font-size: clamp(2.5rem, 4.6vw, 3.6rem); }
+  .lead { font-size: 1.05rem; color: var(--ink-soft); max-width: 46ch; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.4rem; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-media { min-height: 340px; order: 1; }
+    .hero-content { order: 2; padding: 2.6rem 1.6rem 3rem; }
+  }
+</style>

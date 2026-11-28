@@ -1,0 +1,28 @@
+---
+// Strona główna — składa się z sekcji (komponentów) w kolejności od góry do dołu.
+// Żeby przestawić sekcje, wystarczy zmienić kolejność linijek poniżej.
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Stats from '../components/Stats.astro';
+import About from '../components/About.astro';
+import Participants from '../components/Participants.astro';
+import Expeditions from '../components/Expeditions.astro';
+import Sponsoring from '../components/Sponsoring.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <Nav />
+  <main>
+    <Hero />
+    <Stats />
+    <About />
+    <Participants />
+    <Expeditions />
+    <Sponsoring />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

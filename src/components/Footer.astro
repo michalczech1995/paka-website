@@ -1,0 +1,29 @@
+---
+// Stopka na samym dole strony.
+import { Image } from 'astro:assets';
+import logoBiale from '../assets/logo-white.png';
+---
+
+<footer>
+  <div class="foot-brand">
+    <Image src={logoBiale} alt="PAKa" height={44} />
+    <span>Polski Alpinizm Kobiecy</span>
+  </div>
+  <span>Działa w ramach Polskiego Związku Alpinizmu</span>
+</footer>
+
+<style>
+  footer {
+    background: var(--ink);
+    color: rgba(255, 255, 255, 0.65);
+    padding: 1.7rem 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+  }
+  .foot-brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--white); }
+  .foot-brand img { height: 22px; width: auto; }
+</style>

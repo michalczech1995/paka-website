@@ -1,0 +1,62 @@
+---
+// Różowy pasek z liczbami. Dane: src/data/strona.ts
+import { getCollection } from 'astro:content';
+import { statystyki } from '../data/strona';
+import { odmiana } from '../lib/odmiana';
+
+const liczbaUczestniczek = (await getCollection('uczestniczki', ({ data }) => !data.ukryta)).length;
+
+const wszystkie = [
+  {
+    liczba: String(liczbaUczestniczek),
+    opis: odmiana(liczbaUczestniczek, ['uczestniczka', 'uczestniczki', 'uczestniczek']),
+  },
+  ...statystyki,
+];
+---
+
+<section class="stats" style={`--kolumny:${wszystkie.length}`}>
+  {
+    wszystkie.map((s) => (
+      <div class="stat">
+        <span class="num">{s.liczba.replaceAll(' ', ' ')}</span>
+        <span class="label">{s.opis}</span>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .stats {
+    background: var(--pink);
+    display: grid;
+    grid-template-columns: repeat(var(--kolumny, 4), 1fr);
+  }
+  .stat {
+    padding: 2.1rem 1rem;
+    text-align: center;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .stat:first-child { border-left: none; }
+  .num {
+    display: block;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    color: var(--white);
+    font-variant-numeric: tabular-nums;
+  }
+  .label {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+  }
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(odd) { border-left: none; }
+  }
+</style>

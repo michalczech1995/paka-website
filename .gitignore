@@ -1,1 +1,18 @@
+# zbudowana strona
+dist/
+# pliki generowane przez Astro
+.astro/
+# zależności
+node_modules/
+# logi
+npm-debug.log*
+# zmienne środowiskowe / sekrety
+.env
+.env.*
+# Vercel
+.vercel/
+# systemowe
 .DS_Store
+.idea/
+# lokalne ustawienia Claude Code
+.claude/settings.local.json
