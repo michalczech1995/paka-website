@@ -1,6 +1,6 @@
 ---
 imie: "Ola Przybysz"
-kolejnosc: 11
+kolejnosc: 12
 rola: "Fizyczka · współwłaścicielka ściany w Szanghaju"
 zdjecie: "./ola-przybysz.jpg"
 opisZdjecia: "Ola Przybysz w czerwonej kurtce podczas wspinaczki"
@@ -15,4 +15,4 @@ przejscia:
   - "Jirouban mian 7c+ A0, trad, 220 m, Keketuohai, Chiny"
 ---
 
-Uwielbia wspinanie po drogach wielowyciągowych oraz eksplorację nowych ścian. Jest autorką ponad 500 autorskich dróg sportowych, tradowych i wielowyciągowych. Z zawodu jest fizyczką, mówi biegle po chińsku i jest współwłaścicielką ściany wspinaczkowej w Szanghaju. To ona poprowadzi kurs ekiperski podczas najbliższego wyjazdu PAKi do Chin.
+Uwielbia wspinanie po drogach wielowyciągowych oraz eksplorację nowych ścian. Jest autorką ponad 500 dróg sportowych, tradowych i wielowyciągowych. Z zawodu jest fizyczką, mówi biegle po chińsku i jest współwłaścicielką ściany wspinaczkowej w Szanghaju. To ona prowadziła kurs ekiperski podczas wyjazdu PAKi do Chin w listopadzie 2026 roku.

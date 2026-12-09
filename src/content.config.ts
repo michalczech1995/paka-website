@@ -13,7 +13,8 @@ const uczestniczki = defineCollection({
     z.object({
       imie: z.string(),
       kolejnosc: z.number(),
-      rola: z.string(),
+      // rola (zawód) — nie jest teraz pokazywana na stronie, zostaje w plikach na przyszłość
+      rola: z.string().optional(),
       zdjecie: image(),
       opisZdjecia: z.string(),
       cytat: z.string(),
@@ -33,6 +34,8 @@ const wyprawy = defineCollection({
   schema: ({ image }) =>
     z.object({
       tytul: z.string(),
+      // rok — wyjazd trafia do zakładki z tym rokiem; bez roku (albo status "planowana") → zakładka „W planach”
+      rok: z.number().optional(),
       kolejnosc: z.number(),
       // najblizsza = wyróżniona, ciemna karta
       status: z.enum(['zrealizowana', 'najblizsza', 'planowana']),
@@ -48,4 +51,32 @@ const wyprawy = defineCollection({
     }),
 });
 
-export const collections = { uczestniczki, wyprawy };
+// ---------- Wersja angielska ----------
+// Pliki w src/content/en/uczestniczki i src/content/en/wyprawy mają TAKĄ SAMĄ nazwę jak polskie
+// i zawierają tylko przetłumaczone teksty. Zdjęcia, kolejność, rok itp. biorą się z polskiego pliku.
+// Brakujące pole (albo brak całego pliku) = na angielskiej stronie pokaże się tekst polski.
+
+const uczestniczkiEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/en/uczestniczki' }),
+  schema: z.object({
+    opisZdjecia: z.string().optional(),
+    cytat: z.string().optional(),
+    // opis wyróżnionej drogi (nazwa drogi zostaje z polskiego pliku)
+    wyroznionaDroga: z.string().optional(),
+    tytulPrzejsc: z.string().optional(),
+    przejscia: z.array(z.string()).optional(),
+  }),
+});
+
+const wyprawyEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/en/wyprawy' }),
+  schema: z.object({
+    tytul: z.string().optional(),
+    etykieta: z.string().optional(),
+    // opisy zdjęć w tej samej kolejności co w polskim pliku
+    opisyZdjec: z.array(z.string()).optional(),
+    kierunki: z.array(z.object({ miejsce: z.string(), kraj: z.string() })).optional(),
+  }),
+});
+
+export const collections = { uczestniczki, wyprawy, uczestniczkiEn, wyprawyEn };

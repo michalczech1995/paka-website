@@ -1,6 +1,6 @@
 ---
 imie: "Alina Szyld"
-kolejnosc: 3
+kolejnosc: 14
 rola: "Chemiczka · współtwórczyni marki dla wspinaczy"
 zdjecie: "./alina-szyld.jpg"
 opisZdjecia: "Alina Szyld podczas wspinaczki na skałkach"
@@ -15,4 +15,4 @@ przejscia:
   - "Kranówka VI.5, trad, Kingsajz"
 ---
 
-Najbardziej lubię wspinać się z asekuracją tradycyjną. W Tatrach wyszukuję drogi rzadko chodzone, o których trudno znaleźć informacje, bo we wspinaniu najbardziej cenię przygodę i element niepewności. Jestem współautorką dwóch nowych dróg w Tatrach poprowadzonych od dołu i już marzę o kolejnych. Z wykształcenia jestem chemiczką, a od dwóch lat razem z przyjaciółką prowadzę firmę — razem stworzyłyśmy brand „o'tula cyfrę” oraz krem „Regeneracja Szpona” przeznaczony dla wspinaczy.
+Najbardziej lubię wspinać się z asekuracją tradycyjną. W Tatrach wyszukuję drogi rzadko chodzone, o których trudno znaleźć informacje, bo we wspinaniu najbardziej cenię przygodę i element niepewności. Jestem współautorką dwóch nowych dróg w Tatrach poprowadzonych od dołu i już marzę o kolejnych. Z wykształcenia jestem chemiczką, a od dwóch lat razem z przyjaciółką prowadzę firmę — razem stworzyłyśmy markę „o’tula cyfrę” oraz krem „Regeneracja Szpona” przeznaczony dla wspinaczy.

@@ -2,40 +2,122 @@
 // Sekcja „Uczestniczki” — siatka kart. Każda karta to jeden plik w src/content/uczestniczki.
 // Kolejność ustala pole `kolejnosc` w plikach.
 import { getCollection } from 'astro:content';
+import { liczbaUczestniczek } from '../data/strona';
 import ParticipantCard from './ParticipantCard.astro';
 import { odmiana } from '../lib/odmiana';
+import { jezyk, liczbaEn } from '../lib/jezyk';
 
 const osoby = (await getCollection('uczestniczki', ({ data }) => !data.ukryta)).sort(
   (a, b) => a.data.kolejnosc - b.data.kolejnosc,
 );
-const n = osoby.length;
+const n = liczbaUczestniczek ?? osoby.length;
+const t = {
+  pl: {
+    nad: 'Uczestniczki',
+    tytul: `${n} ${odmiana(n, ['kobieta', 'kobiety', 'kobiet'])}, jeden cel`,
+    podtytul: 'Różne drogi, różne style wspinania — wspólna determinacja.',
+    przesun: 'Przesuń w bok, żeby poznać wszystkie →',
+  },
+  en: {
+    nad: 'The team',
+    tytul: `${n} ${liczbaEn(n, 'woman', 'women')}, one goal`,
+    podtytul: 'Different routes, different climbing styles — shared determination.',
+    przesun: 'Swipe to meet everyone →',
+  },
+}[jezyk(Astro.url)];
 ---
 
 <section id="uczestniczki">
   <div class="section-head">
-    <p class="eyebrow">Uczestniczki</p>
-    <h2>{n} {odmiana(n, ['kobieta', 'kobiety', 'kobiet'])}, jeden cel</h2>
-    <p>
-      Różne zawody, różne style wspinania — wspólna determinacja. Kliknij „Czytaj więcej”, żeby poznać pełną
-      historię każdej z nich.
-    </p>
+    <p class="eyebrow">{t.nad}</p>
+    <h2>{t.tytul}</h2>
+    <p>{t.podtytul}</p>
   </div>
 
+  <p class="swipe-hint">{t.przesun}</p>
   <div class="grid-people">
     {osoby.map((osoba) => <ParticipantCard osoba={osoba} />)}
   </div>
 </section>
 
+<!-- skrypt jest poza siatką kart, żeby nie zaburzał wyrównania rzędów -->
+<script>
+  // „Czytaj więcej” (albo klik w kartę) — otwiera okienko z pełnym opisem uczestniczki.
+  document.querySelectorAll<HTMLButtonElement>('.card-more').forEach((btn) => {
+    const okno = document.getElementById(btn.dataset.okno!) as HTMLDialogElement;
+    btn.addEventListener('click', () => okno.showModal());
+    // kliknięcie w dowolne miejsce karty też otwiera okienko (ale nie kliknięcia wewnątrz okienka)
+    btn.closest('.card')!.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('dialog, .card-more')) return;
+      okno.showModal();
+    });
+    okno.querySelector('.modal-close')!.addEventListener('click', () => okno.close());
+    // klik w przyciemnione tło zamyka okienko
+    okno.addEventListener('click', (e) => {
+      if (e.target !== okno) return;
+      const r = okno.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) okno.close();
+    });
+  });
+</script>
+
 <style>
+  #uczestniczki { background: var(--cream); } /* beżowe tło sekcji */
+  /* Siatka ma dwa razy więcej kolumn niż kart w rzędzie, a każda karta zajmuje dwie.
+     Dzięki temu niepełny ostatni rząd można wyśrodkować (reguły „nth-child” niżej). */
   .grid-people {
     max-width: 1180px;
     margin: 0 auto;
-    padding: 0 24px 4.5rem;
+    padding: 0 24px var(--odstep-sekcji);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(8, 1fr);
     gap: 1.7rem;
   }
-  @media (max-width: 1080px) { .grid-people { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 760px) { .grid-people { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; } }
-  @media (max-width: 480px) { .grid-people { grid-template-columns: 1fr; } }
+  .grid-people > :global(*) { grid-column: span 2; }
+
+  /* 4 karty w rzędzie: ostatni rząd z 1, 2 albo 3 kartami */
+  @media (min-width: 1081px) {
+    .grid-people > :global(:last-of-type:nth-of-type(4n + 1)) { grid-column: 4 / span 2; }
+    .grid-people > :global(:nth-last-of-type(2):nth-of-type(4n + 1)) { grid-column: 3 / span 2; }
+    .grid-people > :global(:nth-last-of-type(3):nth-of-type(4n + 1)) { grid-column: 2 / span 2; }
+  }
+  /* 3 karty w rzędzie */
+  @media (min-width: 761px) and (max-width: 1080px) {
+    .grid-people { grid-template-columns: repeat(6, 1fr); }
+    .grid-people > :global(:last-of-type:nth-of-type(3n + 1)) { grid-column: 3 / span 2; }
+    .grid-people > :global(:nth-last-of-type(2):nth-of-type(3n + 1)) { grid-column: 2 / span 2; }
+  }
+  /* 2 karty w rzędzie */
+  @media (min-width: 481px) and (max-width: 760px) {
+    .grid-people { grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+    .grid-people > :global(:last-of-type:nth-of-type(2n + 1)) { grid-column: 2 / span 2; }
+  }
+  /* Telefon: karty w jednym rzędzie przewijanym w bok (zamiast bardzo długiej listy) */
+  .swipe-hint { display: none; }
+  @media (max-width: 480px) {
+    .swipe-hint {
+      display: block;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+      margin: -1rem 0 1rem;
+    }
+    .grid-people {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 24px;
+      padding-bottom: 3.5rem;
+      scrollbar-width: none;
+    }
+    .grid-people::-webkit-scrollbar { display: none; }
+    .grid-people > :global(*) { flex: 0 0 82%; scroll-snap-align: start; }
+    /* w rzędzie karta układa się zwykłą kolumną (wyrównanie „subgrid” działa tylko w siatce) */
+    .grid-people > :global(.card) { display: flex; flex-direction: column; gap: 0.6rem; }
+    .grid-people > :global(.card) > :global(.card-more) { margin-top: auto; }
+    .grid-people > :global(.card) > :global(h3) { align-self: auto; }
+    .grid-people > :global(.card) > :global(.card-more) { align-self: flex-start; }
+  }
 </style>

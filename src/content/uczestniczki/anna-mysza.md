@@ -1,6 +1,6 @@
 ---
 imie: "Anna Mysza"
-kolejnosc: 7
+kolejnosc: 9
 rola: "Instruktorka sportu i trenerka wspinania"
 zdjecie: "./anna-mysza.jpg"
 opisZdjecia: "Anna Mysza stojąca na skalnej półce nad doliną"
@@ -8,7 +8,7 @@ cytat: "Liczy się tylko kolejny przechwyt i ten wyjątkowy stan skupienia."
 wyroznionaDroga:
   nazwa: "La lingua pura"
   opis: "7c, 200 m — Sycylia, Włochy"
-tytulPrzejsc: "Drogi szczególnie ważne dla niej"
+tytulPrzejsc: "Drogi dla niej szczególnie ważne"
 przejscia:
   - "La lingua pura 7c, 200 m, Monte Monaco, Sycylia, Włochy"
   - "Poseidon Tavan 8a+, Geyikbayiri, Turcja"

@@ -1,0 +1,82 @@
+---
+// Sekcja „Najczęstsze pytania” — pytania rozwijane po kliknięciu. Treść: src/data/faq.ts
+import { faq } from '../data/faq';
+import { jezyk } from '../lib/jezyk';
+
+const en = jezyk(Astro.url) === 'en';
+const pytania = faq.map((p) => ({
+  pytanie: (en && p.pytanieEn) || p.pytanie,
+  odpowiedz: (en && p.odpowiedzEn) || p.odpowiedz,
+}));
+const t = en
+  ? { nad: 'FAQ', tytul: 'Frequently asked questions' }
+  : { nad: 'FAQ', tytul: 'Najczęstsze pytania' };
+---
+
+{
+  pytania.length > 0 && (
+    <section id="faq">
+      <div class="section-head">
+        <p class="eyebrow">{t.nad}</p>
+        <h2>{t.tytul}</h2>
+      </div>
+      <div class="faq-list">
+        {pytania.map((p) => (
+          <details class="faq-item">
+            <summary>
+              <span>{p.pytanie}</span>
+              <span class="faq-icon" aria-hidden="true" />
+            </summary>
+            <div class="faq-answer">
+              {p.odpowiedz.split('\n\n').map((akapit) => <p>{akapit}</p>)}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  #faq { background: var(--white); }
+  .faq-list { max-width: 820px; margin: 0 auto; padding: 0 24px var(--odstep-sekcji); }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-item:first-child { border-top: 1px solid var(--line); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.3rem 0.2rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: color 0.15s;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--pink-deep); }
+  /* plus, który po rozwinięciu zmienia się w minus */
+  .faq-icon { position: relative; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--pink-soft); }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.8rem;
+    height: 2px;
+    background: var(--pink-deep);
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s ease;
+  }
+  .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  details[open] .faq-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .faq-answer { padding: 0 3rem 1.4rem 0.2rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 0.8rem; }
+  @media (max-width: 600px) {
+    summary { font-size: 1.02rem; padding: 1.1rem 0; }
+    .faq-answer { padding-right: 0; }
+  }
+</style>

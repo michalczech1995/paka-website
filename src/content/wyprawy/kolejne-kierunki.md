@@ -1,8 +1,9 @@
 ---
 tytul: "Kolejne kierunki"
-kolejnosc: 3
+kolejnosc: 6
 status: "planowana"
 etykieta: "W planach"
+ukryta: true
 kierunki:
   - miejsce: "Dolina Aksu"
     kraj: "Kirgistan"

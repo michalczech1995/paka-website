@@ -2,58 +2,87 @@
 // Sekcja „Zostań sponsorem” — różowe tło, cztery korzyści dla sponsora.
 import { Image } from 'astro:assets';
 import zdjecie from '../assets/sekcje/sponsor.jpg';
+import { jezyk } from '../lib/jezyk';
+
+const en = jezyk(Astro.url) === 'en';
 
 const korzysci = [
   {
     tytul: 'Widoczność',
     tekst: 'Logo i obecność marki podczas naszych wyjazdów i wydarzeń.',
+    tytulEn: 'Visibility',
+    tekstEn: 'Your logo and brand presence on our trips and at our events.',
     ikona: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
   },
   {
-    tytul: 'Content',
+    tytul: 'Treści',
     tekst: 'Zdjęcia, relacje i materiały z naszych wspinaczkowych działań.',
+    tytulEn: 'Content',
+    tekstEn: 'Photos, stories and material from our climbing projects.',
     ikona: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/>',
   },
   {
     tytul: 'Social media',
     tekst: 'Oznaczenia, relacje i wspólna komunikacja w naszych kanałach.',
+    tytulEn: 'Social media',
+    tekstEn: 'Tags, stories and joint communication on our channels.',
     ikona:
       '<rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/>',
   },
   {
     tytul: 'Wspólne projekty',
-    tekst: 'Możliwość tworzenia razem ciekawych inicjatyw i treści.',
+    tekst: 'Jesteśmy otwarte na propozycje ciekawych projektów i inicjatyw — zrealizujmy je razem.',
+    tytulEn: 'Joint projects',
+    tekstEn: 'We’re open to ideas for interesting projects and initiatives — let’s make them happen together.',
     ikona:
       '<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3.2"/>',
   },
 ];
+
+const t = en
+  ? {
+      nad: 'Partnership',
+      tytul: 'Become a PAKa sponsor',
+      intro:
+        'Get exposure for your company and help us pursue ambitious climbing goals. We are open to all kinds of partnership.',
+      alt: 'A PAKa climber on rock, protected by a rope',
+      dalej: 'Let’s talk about working together —',
+      dalejLink: 'contact us',
+    }
+  : {
+      nad: 'Współpraca',
+      tytul: 'Zostań sponsorem PAKi',
+      intro:
+        'Zapewnij swojej firmie reklamę, a nam wsparcie w realizacji ambitnych celów wspinaczkowych. Jesteśmy otwarte na różne formy współpracy.',
+      alt: 'Uczestniczka PAKi podczas wspinaczki na skale, ubezpieczająca się liną',
+      dalej: 'Porozmawiajmy o współpracy —',
+      dalejLink: 'napisz lub zadzwoń',
+    };
 ---
 
 <section id="sponsoring" class="sponsor">
   <div class="sponsor-text">
-    <p class="eyebrow on-dark">Współpraca</p>
-    <h2>Zostań sponsorem PAKi</h2>
-    <p class="intro">
-      Zapewnij swojej firmie reklamę, a nam wsparcie w realizacji ambitnych celów wspinaczkowych. Jesteśmy otwarte
-      na różne formy współpracy.
-    </p>
+    <p class="eyebrow on-dark">{t.nad}</p>
+    <h2>{t.tytul}</h2>
+    <p class="intro">{t.intro}</p>
     <div class="sponsor-grid">
       {
         korzysci.map((k) => (
           <div class="sponsor-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" set:html={k.ikona} />
-            <h3>{k.tytul}</h3>
-            <p>{k.tekst}</p>
+            <h3>{en ? k.tytulEn : k.tytul}</h3>
+            <p>{en ? k.tekstEn : k.tekst}</p>
           </div>
         ))
       }
     </div>
-    <div class="cta">
-      <a href="#kontakt" class="btn btn-on-pink">Skontaktuj się z nami</a>
-    </div>
+    <!-- Następny krok dla sponsora: link do maila (jeśli jest) albo do sekcji Kontakt -->
+    <p class="next-step">
+      {t.dalej} <a href="#kontakt">{t.dalejLink} →</a>
+    </p>
   </div>
   <div class="sponsor-media">
-    <Image src={zdjecie} alt="Uczestniczka PAKi podczas wspinaczki na skale, ubezpieczająca się liną" />
+    <Image src={zdjecie} alt={t.alt} />
   </div>
 </section>
 
@@ -62,16 +91,17 @@ const korzysci = [
     background: var(--pink);
     color: var(--white);
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1fr 1fr; /* pół na pół — zdjęcia we wszystkich sekcjach mają równą krawędź */
   }
   .sponsor-text {
-    padding: clamp(3rem, 5vw, 5rem) clamp(1.6rem, 4vw, 4.2rem);
+    padding: var(--odstep-sekcji) clamp(2.2rem, 4vw, 4.5rem);
     display: flex;
     flex-direction: column;
+    justify-content: flex-start; /* tekst zaczyna się zawsze w tym samym miejscu od góry sekcji */
     gap: 1.4rem;
   }
   .sponsor-text h2 { color: var(--white); font-size: clamp(2rem, 3.6vw, 2.8rem); }
-  .intro { color: rgba(255, 255, 255, 0.85); max-width: 52ch; font-size: 1.02rem; }
+  .intro { color: rgba(255, 255, 255, 0.95); max-width: 52ch; font-size: 1.02rem; }
   .sponsor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 0.4rem; }
   @media (max-width: 560px) { .sponsor-grid { grid-template-columns: 1fr; } }
   .sponsor-item {
@@ -84,10 +114,13 @@ const korzysci = [
   }
   .sponsor-item svg { width: 22px; height: 22px; }
   .sponsor-item h3 { font-family: var(--font-sans); font-weight: 700; font-size: 0.98rem; color: var(--white); }
-  .sponsor-item p { font-size: 0.83rem; color: rgba(255, 255, 255, 0.78); }
-  .cta { margin-top: 0.6rem; }
-  .sponsor-media { overflow: hidden; min-height: 320px; }
-  .sponsor-media img { width: 100%; height: 100%; object-fit: cover; }
+  .sponsor-item p { font-size: 0.88rem; color: rgba(255, 255, 255, 0.95); }
+  /* zdjęcie dopasowuje się do wysokości tekstu (nie rozciąga sekcji) */
+  .next-step { font-size: 1rem; font-weight: 600; color: var(--white); margin-top: 0.4rem; }
+  .next-step a { color: var(--white); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  .next-step a:hover { color: var(--ink); }
+  .sponsor-media { position: relative; overflow: hidden; min-height: 320px; }
+  .sponsor-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 65%; }
   @media (max-width: 900px) {
     .sponsor { grid-template-columns: 1fr; }
     .sponsor-media { order: -1; min-height: 280px; }

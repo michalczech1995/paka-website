@@ -1,6 +1,6 @@
 ---
 imie: "Ilona Podlecka"
-kolejnosc: 10
+kolejnosc: 11
 rola: "Przewodniczka tatrzańska III klasy"
 zdjecie: "./ilona-podlecka.jpg"
 opisZdjecia: "Ilona Podlecka na szczycie Mnicha w Tatrach"
@@ -15,4 +15,4 @@ przejscia:
   - "American Beauty VIII, Mnich, Tatry"
 ---
 
-Od czternastu lat próbuje swoich sił we wszelkich odmianach wspinaczki — od sportowej po trad, od boulderingu po alpinizm. Nie jest jej obce wspinanie zimowe, lubi też biegać po leśnych ścieżkach. Najlepiej czuje się w Tatrach, gdzie spędza czas jako wspinaczka, turystka oraz przewodniczka tatrzańska III klasy. Poza terenem trenuje i pracuje na jednej z krakowskich ścian wspinaczkowych.
+Od czternastu lat próbuje swoich sił we wszelkich odmianach wspinaczki — od sportowej po trad, od boulderingu po alpinizm. Nie jest jej obce wspinanie zimowe, lubi też biegać po leśnych ścieżkach. Najlepiej czuje się w Tatrach, gdzie spędza czas jako wspinaczka, turystka oraz przewodniczka tatrzańska III klasy. Na co dzień trenuje i pracuje na jednej z krakowskich ścian wspinaczkowych.

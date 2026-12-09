@@ -6,16 +6,18 @@
 */
 
 :root {
-  --cream: #efebe7;
-  --cream-2: #e6dfd7;
+  --cream: #faf6f1; /* jasny, ciepły beż (wcześniej szarawy #efebe7) */
+  --cream-2: #f1e9df;
   --white: #ffffff;
   --pink: #d76ca5;
   --pink-deep: #a8517e;
   --pink-soft: #f4e1ec;
   --ink: #2a2422;
-  --ink-soft: #726459;
+  --ink-soft: #5c5048; /* szary tekst (opisy) — wcześniej #726459, przyciemniony dla czytelności */
   --line: #ddd0c6;
   --shadow: 0 30px 60px -30px rgba(42, 36, 34, 0.35);
+  /* jeden wspólny odstęp nad i pod treścią każdej sekcji — dzięki temu wszędzie jest równo */
+  --odstep-sekcji: clamp(3.2rem, 6vw, 5rem);
 
   --font-serif: 'Fraunces', Georgia, serif;
   --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -68,14 +70,14 @@ section { position: relative; }
 
 /* ---------- Nagłówki sekcji (wycentrowane) ---------- */
 .section-head {
-  padding: clamp(3.2rem, 6vw, 5rem) 24px 2.6rem;
+  padding: var(--odstep-sekcji) 24px 2.6rem;
   text-align: center;
   max-width: 760px;
   margin: 0 auto;
 }
 .section-head h2 { font-size: clamp(2rem, 3.6vw, 2.7rem); }
 .section-head p { color: var(--ink-soft); margin-top: 1rem; font-size: 1.02rem; }
-.section-head .eyebrow { margin-bottom: 0.9rem; }
+.section-head .eyebrow { margin-top: 0; margin-bottom: 0.9rem; }
 
 /* ---------- Przyciski ---------- */
 .btn {

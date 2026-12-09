@@ -1,15 +1,35 @@
 ---
-// Stopka na samym dole strony.
+// Stopka na samym dole strony: logo i nazwa po lewej, „Wspierają nas” (partnerzy z src/data/strona.ts) po prawej.
 import { Image } from 'astro:assets';
 import logoBiale from '../assets/logo-white.png';
+import { jezyk } from '../lib/jezyk';
+import { partnerzy } from '../data/strona';
+
+const en = jezyk(Astro.url) === 'en';
+
+const t = {
+  pl: { nazwa: 'Polski Alpinizm Kobiecy', wspieraja: 'Wspierają nas' },
+  en: { nazwa: 'Polish Women’s Alpinism', wspieraja: 'Supported by' },
+}[jezyk(Astro.url)];
 ---
 
 <footer>
   <div class="foot-brand">
     <Image src={logoBiale} alt="PAKa" height={44} />
-    <span>Polski Alpinizm Kobiecy</span>
+    <span>{t.nazwa}</span>
   </div>
-  <span>Działa w ramach Polskiego Związku Alpinizmu</span>
+  <div class="foot-partners" aria-labelledby="partnerzy-tytul">
+    <span class="foot-label" id="partnerzy-tytul">{t.wspieraja}</span>
+    <ul>
+      {
+        partnerzy.map((p) => (
+          <li>
+            <a href={p.url} target="_blank" rel="noopener">{en ? p.nazwaEn : p.nazwa}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </footer>
 
 <style>
@@ -26,4 +46,12 @@ import logoBiale from '../assets/logo-white.png';
   }
   .foot-brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--white); }
   .foot-brand img { height: 22px; width: auto; }
+  .foot-partners { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.8rem; }
+  .foot-label { font-weight: 700; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pink); }
+  .foot-partners ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.8rem; margin: 0; padding: 0; list-style: none; }
+  .foot-partners a { font-family: var(--font-serif); font-size: 1rem; color: var(--white); text-decoration: none; transition: color 0.15s; }
+  .foot-partners a:hover { color: var(--pink); }
+  @media (max-width: 700px) {
+    footer { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  }
 </style>

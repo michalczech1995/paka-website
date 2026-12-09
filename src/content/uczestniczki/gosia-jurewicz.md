@@ -1,6 +1,6 @@
 ---
 imie: "Gosia Jurewicz"
-kolejnosc: 1
+kolejnosc: 6
 rola: "Adwokatka"
 zdjecie: "./gosia-jurewicz.jpg"
 opisZdjecia: "Gosia Jurewicz podczas wspinaczki wielkościanowej"

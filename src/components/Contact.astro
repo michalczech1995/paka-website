@@ -1,9 +1,28 @@
 ---
 // Sekcja „Kontakt”. Numery telefonów, strona www i social media: src/data/strona.ts
 import { Image } from 'astro:assets';
-import zdjecie from '../assets/sekcje/footer.jpg';
+import zdjecie from '../assets/sekcje/kontakt-teplice-pies.jpg';
 import { kontakt, social } from '../data/strona';
+import { jezyk } from '../lib/jezyk';
 
+const t = {
+  pl: {
+    nad: 'Kontakt',
+    tytul: 'Skontaktuj się z nami',
+    lead: 'Masz pytanie, pomysł na wspólny projekt albo chcesz wesprzeć PAKę? Napisz lub zadzwoń — chętnie porozmawiamy.',
+    obserwuj: 'Zaobserwuj nas',
+    alt: 'Uczestniczki PAKi idą łąką w stronę skał w Teplicach, z przodu biegnie pies',
+  },
+  en: {
+    nad: 'Contact',
+    tytul: 'Get in touch',
+    lead: 'Got a question or an idea for a joint project, or want to support PAKa? Drop us a message or give us a call — we’d love to talk.',
+    obserwuj: 'Follow us',
+    alt: 'PAKa members walking across a meadow towards the rocks in Teplice, with a dog running ahead',
+  },
+}[jezyk(Astro.url)];
+
+const ikonaMail = '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>';
 const telHref = (numer: string) => 'tel:+48' + numer.replace(/\D/g, '');
 const nbsp = (t: string) => t.replaceAll(' ', ' ');
 const wwwTekst = kontakt.www.replace(/^https?:\/\//, '');
@@ -16,21 +35,30 @@ const ikonaFacebook =
 
 <section id="kontakt" class="contact">
   <div class="contact-text">
-    <p class="eyebrow">Kontakt</p>
-    <h2>Skontaktuj się z nami</h2>
-    <p class="lead">
-      Zapewnij firmie reklamę, a nam wsparcie. Jesteśmy otwarte na różne formy współpracy — napisz lub zadzwoń,
-      żeby poznać szczegóły.
-    </p>
+    <p class="eyebrow">{t.nad}</p>
+    <h2>{t.tytul}</h2>
+    <p class="lead">{t.lead}</p>
 
     <div class="contact-box">
-      <div class="contact-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M3 12h18M12 3c2.5 2.5 3.8 5.8 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.8-3.8-9S9.5 5.5 12 3Z"></path>
-        </svg>
-        <a href={kontakt.www} target="_blank" rel="noopener">{wwwTekst}</a>
-      </div>
+      {
+        kontakt.www && (
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3c2.5 2.5 3.8 5.8 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.8-3.8-9S9.5 5.5 12 3Z"></path>
+            </svg>
+            <a href={kontakt.www} target="_blank" rel="noopener">{wwwTekst}</a>
+          </div>
+        )
+      }
+      {
+        kontakt.email && (
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" set:html={ikonaMail} />
+            <a href={`mailto:${kontakt.email}`}>{kontakt.email}</a>
+          </div>
+        )
+      }
       {
         kontakt.telefony.map((t) => (
           <div class="contact-row">
@@ -44,7 +72,7 @@ const ikonaFacebook =
     </div>
 
     <div class="contact-box">
-      <p class="eyebrow follow">Zaobserwuj nas</p>
+      <p class="eyebrow follow">{t.obserwuj}</p>
       <div class="socials">
         <a href={social.instagram.url} target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -71,29 +99,34 @@ const ikonaFacebook =
     </div>
   </div>
   <div class="contact-media">
-    <Image src={zdjecie} alt="Uczestniczki PAKi świętujące po wyjeździe w Szwecji" />
+    <Image src={zdjecie} alt={t.alt} style="object-position: 70% 50%" />
   </div>
 </section>
 
 <style>
-  .contact { background: var(--cream); display: grid; grid-template-columns: 1.1fr 0.9fr; }
+  .contact { background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; }
+  /* na szerokim ekranie zdjęcie jest trochę szersze niż tekst (na węższym tekst by się zbytnio wydłużył) */
+  @media (min-width: 1200px) { .contact { grid-template-columns: 0.85fr 1.15fr; } }
   .contact-text {
-    padding: clamp(3rem, 5vw, 5rem) clamp(1.6rem, 4vw, 4.2rem);
+    /* u góry taki sam odstęp jak w innych sekcjach, u dołu mniejszy — sekcja jest niższa */
+    padding: var(--odstep-sekcji) clamp(2.2rem, 4vw, 4.5rem) calc(var(--odstep-sekcji) * 0.4);
     display: flex;
     flex-direction: column;
-    gap: 1.6rem;
+    justify-content: flex-start;
+    gap: 1.3rem;
   }
   .contact-text h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); }
   .lead { color: var(--ink-soft); max-width: 48ch; }
   .contact-box {
     background: var(--white);
+    border: 1px solid var(--line); /* ramka jak na kartach uczestniczek */
     border-radius: 4px;
     padding: 1.6rem 1.7rem;
     display: flex;
     flex-direction: column;
     gap: 1.1rem;
   }
-  .follow { margin: 0; }
+  .follow { margin: 0; font-size: 0.85rem; } /* „Zaobserwuj nas” — trochę większy niż inne małe nagłówki */
   .contact-row { display: flex; align-items: center; gap: 0.9rem; font-size: 0.95rem; font-weight: 600; }
   .contact-row svg { width: 19px; height: 19px; flex: none; color: var(--pink-deep); }
   .contact-row a { text-decoration: none; }
@@ -122,8 +155,9 @@ const ikonaFacebook =
     padding: 0.55rem 1rem;
   }
   .socials svg { width: 16px; height: 16px; }
-  .contact-media { overflow: hidden; min-height: 320px; }
-  .contact-media img { width: 100%; height: 100%; object-fit: cover; }
+  /* zdjęcie dopasowuje się do wysokości tekstu (nie rozciąga sekcji) */
+  .contact-media { position: relative; overflow: hidden; min-height: 320px; }
+  .contact-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 900px) {
     .contact { grid-template-columns: 1fr; }
     .contact-media { order: -1; min-height: 260px; }

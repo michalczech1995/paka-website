@@ -1,68 +1,93 @@
 ---
 // Karta jednej uczestniczki. Treść pochodzi z pliku src/content/uczestniczki/<imie-nazwisko>.md
 import { Image } from 'astro:assets';
-import { render, type CollectionEntry } from 'astro:content';
+import { getEntry, render, type CollectionEntry } from 'astro:content';
+import { jezyk } from '../lib/jezyk';
 
 interface Props {
   osoba: CollectionEntry<'uczestniczki'>;
 }
 
 const { osoba } = Astro.props;
-const d = osoba.data;
-const { Content } = await render(osoba);
+const lang = jezyk(Astro.url);
+// Na angielskiej stronie bierzemy teksty z src/content/en/uczestniczki/<ta sama nazwa>.md (jeśli jest)
+const en = lang === 'en' ? await getEntry('uczestniczkiEn', osoba.id) : undefined;
+const d = {
+  ...osoba.data,
+  opisZdjecia: en?.data.opisZdjecia ?? osoba.data.opisZdjecia,
+  cytat: en?.data.cytat ?? osoba.data.cytat,
+  wyroznionaDroga: {
+    nazwa: osoba.data.wyroznionaDroga.nazwa,
+    opis: en?.data.wyroznionaDroga ?? osoba.data.wyroznionaDroga.opis,
+  },
+  tytulPrzejsc: en?.data.tytulPrzejsc ?? osoba.data.tytulPrzejsc,
+  przejscia: en?.data.przejscia ?? osoba.data.przejscia,
+};
+const { Content } = await render(en?.body?.trim() ? en : osoba);
+const cudzyslow = lang === 'en' ? ['“', '”'] : ['„', '”'];
+const czytajWiecej = lang === 'en' ? 'Read more' : 'Czytaj więcej';
+const zamknij = lang === 'en' ? 'Close' : 'Zamknij';
+const idOkna = `osoba-${osoba.id}`;
 ---
 
 <article class="card">
   <div class="card-photo">
     <Image src={d.zdjecie} alt={d.opisZdjecia} widths={[320, 640]} sizes="(max-width: 480px) 100vw, 300px" />
   </div>
-  <div class="card-body">
-    <div>
-      <h3>{d.imie}</h3>
-      <p class="card-role">{d.rola}</p>
-    </div>
-    <p class="card-quote">„{d.cytat}”</p>
-    <div class="card-route">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M12 2 2 20h20L12 2Z"></path>
-      </svg>
-      <span><b>{d.wyroznionaDroga.nazwa}</b> {d.wyroznionaDroga.opis}</span>
-    </div>
-    <details class="card-more">
-      <summary>Czytaj więcej</summary>
-      <div class="more-body">
-        <Content />
-        <p class="routes-title">{d.tytulPrzejsc}</p>
-        <ul>
-          {d.przejscia.map((p) => <li>{p}</li>)}
-        </ul>
-      </div>
-    </details>
+  <h3>{d.imie}</h3>
+  <p class="card-quote">{cudzyslow[0]}{d.cytat}{cudzyslow[1]}</p>
+  <div class="card-route">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 2 2 20h20L12 2Z"></path>
+    </svg>
+    <span><b>{d.wyroznionaDroga.nazwa}</b> {d.wyroznionaDroga.opis}</span>
   </div>
+  <button type="button" class="card-more" data-okno={idOkna}>{czytajWiecej}</button>
+
+  <!-- Pełny opis — otwiera się w okienku, więc pozostałe karty w rzędzie nie zmieniają wysokości -->
+  <dialog class="person-modal" id={idOkna} aria-labelledby={`${idOkna}-imie`}>
+    <button type="button" class="modal-close" aria-label={zamknij}>×</button>
+    <div class="modal-head">
+      <Image src={d.zdjecie} alt="" widths={[160, 320]} sizes="96px" class="modal-photo" />
+      <div>
+        <h3 id={`${idOkna}-imie`}>{d.imie}</h3>
+        <p class="card-quote">{cudzyslow[0]}{d.cytat}{cudzyslow[1]}</p>
+      </div>
+    </div>
+    <div class="more-body">
+      <Content />
+      <p class="routes-title">{d.tytulPrzejsc}</p>
+      <ul>
+        {d.przejscia.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </dialog>
 </article>
 
+
 <style>
+  /* Karta korzysta z „subgrid”: imię, cytat, wyróżniona droga i „Czytaj więcej”
+     leżą na tej samej wysokości we wszystkich kartach w jednym rzędzie. */
   .card {
     background: var(--white);
     border: 1px solid var(--line);
     border-radius: 4px;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0.6rem;
+    padding-bottom: 1.3rem;
     transition: box-shadow 0.2s ease, transform 0.2s ease;
   }
+  .card > :not(.card-photo, dialog) { margin-left: 1.2rem; margin-right: 1.2rem; }
+  .card { cursor: pointer; }
   .card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
-  .card-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--cream); }
+  .card:hover .card-more { color: var(--pink-deep); }
+  .card dialog { cursor: auto; }
+  .card-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--cream); margin-bottom: 0.5rem; }
   .card-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .card-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
-  .card-body h3 { font-size: 1.2rem; font-weight: 600; }
-  .card-role {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--pink-deep);
-  }
+  .card h3 { font-size: 1.2rem; font-weight: 600; align-self: end; }
   .card-quote {
     font-family: var(--font-serif);
     font-style: italic;
@@ -79,39 +104,65 @@ const { Content } = await render(osoba);
     background: var(--pink-soft);
     border-radius: 3px;
     padding: 0.45rem 0.6rem;
-    margin-top: 0.15rem;
+    align-self: start;
   }
   .card-route svg { width: 12px; height: 12px; flex: none; transform: translateY(1px); color: var(--pink-deep); }
   .card-route b { font-weight: 700; }
 
-  details.card-more { margin-top: 0.2rem; }
-  details.card-more summary {
+  .card-more {
+    align-self: end;
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
     cursor: pointer;
+    font: inherit;
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.03em;
     color: var(--ink-soft);
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
     text-transform: uppercase;
   }
-  details.card-more summary::-webkit-details-marker { display: none; }
-  details.card-more summary::after {
-    content: '';
-    width: 7px;
-    height: 7px;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(45deg);
-    transition: transform 0.2s ease;
-    margin-top: -3px;
-  }
-  details.card-more[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
-  details.card-more summary:hover { color: var(--pink-deep); }
+  .card-more::after { content: ' →'; }
+  .card-more:hover { color: var(--pink-deep); }
 
-  .more-body { font-size: 0.86rem; color: var(--ink-soft); padding-top: 0.7rem; }
+  /* ---------- Okienko z pełnym opisem ---------- */
+  .person-modal {
+    width: min(620px, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    padding: 2rem 2rem 2.2rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--ink);
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+  }
+  .person-modal::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .person-modal .modal-close {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    border: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .person-modal .modal-close:hover { background: var(--ink); color: var(--white); }
+  .modal-head { display: flex; gap: 1.1rem; align-items: center; margin-bottom: 1.2rem; padding-right: 2.4rem; }
+  .modal-head :global(.modal-photo) { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+  .modal-head h3 { font-size: 1.45rem; margin-bottom: 0.3rem; }
+  @media (max-width: 480px) {
+    .person-modal { padding: 1.5rem 1.3rem 1.8rem; }
+    .modal-head :global(.modal-photo) { width: 72px; height: 72px; }
+  }
+
+  .more-body { font-size: 0.95rem; color: var(--ink-soft); }
   /* :global — bo akapity pochodzą z pliku .md, a nie z tego komponentu */
   .more-body :global(p) { margin-bottom: 0.7rem; }
   .more-body .routes-title {

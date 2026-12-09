@@ -1,43 +1,60 @@
 ---
-// Pierwsza sekcja strony: duże zdjęcie, logo, hasło i przyciski.
+// Pierwsza sekcja strony: duże zdjęcie, logo, nazwa grupy (tytuł), hasło i krótki opis.
 import { Image } from 'astro:assets';
-import zdjecie from '../assets/sekcje/hero.jpg';
+import zdjecie from '../assets/sekcje/motywuje.jpg';
 import logo from '../assets/logo.png';
+import { jezyk } from '../lib/jezyk';
+
+const t = {
+  pl: {
+    alt: 'Uczestniczka PAKi w czerwonej kurtce wspina się po granitowej ścianie',
+    altLogo: 'PAKa — Polski Alpinizm Kobiecy',
+    nadtytul: 'Polski Alpinizm Kobiecy',
+    haslo: ['Kobiece zespoły.', 'Ambitne cele.'],
+    lead: 'Grupa doświadczonych wspinaczek realizujących wymagające cele górskie w kobiecych zespołach — działa w ramach Polskiego Związku Alpinizmu.',
+  },
+  en: {
+    alt: 'A PAKa climber in a red jacket on a granite wall',
+    altLogo: 'PAKa — Polish Women’s Alpinism',
+    nadtytul: 'Polish Women’s Alpinism',
+    haslo: ['All-female teams.', 'Ambitious goals.'],
+    lead: 'A group of experienced women climbers pursuing demanding mountain objectives in all-female teams — part of the Polish Mountaineering Association.',
+  },
+}[jezyk(Astro.url)];
 ---
 
 <section id="hero" class="hero">
   <div class="hero-media">
     <Image
       src={zdjecie}
-      alt="Uczestniczka PAKi wspinająca się na wielkiej ścianie El Capitan w Yosemite"
+      alt={t.alt}
       loading="eager"
       fetchpriority="high"
     />
   </div>
   <div class="hero-content">
-    <Image class="hero-logo" src={logo} alt="PAKa — Polski Alpinizm Kobiecy" width={420} loading="eager" />
-    <p class="eyebrow">Polski Alpinizm Kobiecy</p>
-    <h1>Kobiece zespoły.<br />Ambitne cele.<br /><em>Bez kompromisów.</em></h1>
-    <p class="lead">
-      Grupa doświadczonych wspinaczek realizujących wymagające cele górskie w kobiecych zespołach — działa w
-      ramach Polskiego Związku Alpinizmu.
-    </p>
-    <div class="hero-cta">
-      <a href="#uczestniczki" class="btn btn-ghost">Poznaj zespół</a>
-      <a href="#sponsoring" class="btn btn-solid">Zostań sponsorem</a>
+    <!-- logo i nazwa grupy obok siebie (oddzielone różową kreską), pod nimi hasło i opis -->
+    <div class="hero-brand">
+      <Image class="hero-logo" src={logo} alt={t.altLogo} width={420} loading="eager" />
+      <h1>{t.nadtytul.split(' ').map((slowo) => <span>{slowo}</span>)}</h1>
     </div>
+    <p class="slogan">{t.haslo.join(' ')}</p>
+    <!-- część po „ — ” zaczyna się w nowej linijce -->
+    <p class="lead">{t.lead.split(' — ').map((cz, i) => (i === 0 ? cz : <Fragment>{'\u00a0—'}<br />{cz}</Fragment>))}</p>
   </div>
 </section>
 
 <style>
   .hero {
     display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    min-height: 640px;
-    background: var(--cream);
+    grid-template-columns: 1fr 1fr; /* pół na pół — jak pozostałe sekcje ze zdjęciem */
+    /* cała sekcja mieści się na ekranie (bez menu u góry), ale nie mniej niż 520 px i nie więcej niż 720 px */
+    height: clamp(520px, calc(100svh - 62px), 720px);
+    background: var(--white);
   }
+  /* zdjęcie dopasowuje się do wysokości sekcji (jest przycinane, nie rozciąga strony) */
   .hero-media { position: relative; overflow: hidden; min-height: 340px; }
-  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 20%; }
+  .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 85%; }
   .hero-media::after {
     content: '';
     position: absolute;
@@ -48,17 +65,41 @@ import logo from '../assets/logo.png';
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 3.4rem;
     padding: 4rem clamp(1.6rem, 4vw, 4.2rem);
   }
-  .hero-content .eyebrow { margin-bottom: 0; }
-  .hero-logo { width: min(210px, 42vw); height: auto; }
-  .hero-content h1 { font-size: clamp(2.5rem, 4.6vw, 3.6rem); }
-  .lead { font-size: 1.05rem; color: var(--ink-soft); max-width: 46ch; }
-  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.4rem; }
+  /* kreska ma wysokość logo, a każde słowo nazwy jest w osobnej linijce */
+  .hero-brand { display: flex; align-items: stretch; gap: 1.6rem; }
+  .hero-logo { width: clamp(130px, 13vw, 165px); height: auto; flex: none; }
+  .hero-brand h1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: clamp(2rem, 3.2vw, 2.7rem);
+    line-height: 1.3;
+    padding-left: 1.6rem;
+    border-left: 2px solid var(--pink);
+  }
+  .slogan {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    line-height: 1.2;
+    color: var(--pink-deep);
+  }
+  /* opis bliżej różowego hasła niż hasło do logo */
+  .lead { margin-top: -1.8rem; font-size: 1.05rem; color: var(--ink-soft); max-width: 46ch; }
   @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; }
-    .hero-media { min-height: 340px; order: 1; }
-    .hero-content { order: 2; padding: 2.6rem 1.6rem 3rem; }
+    .hero { grid-template-columns: 1fr; height: auto; }
+    .hero-media { min-height: 300px; order: 1; }
+    .hero-media img { object-position: 50% 60%; }
+    .hero-content { order: 2; padding: 2rem 1.6rem 2.6rem; gap: 1.9rem; }
+    .lead { margin-top: -0.9rem; }
+    .hero-brand { gap: 1.1rem; }
+    .hero-logo { width: min(120px, 30vw); }
+    .hero-brand h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); padding-left: 1.1rem; }
+  }
+  @media (max-width: 600px) {
+    .hero-media { min-height: 230px; }
   }
 </style>

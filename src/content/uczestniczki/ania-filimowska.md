@@ -1,6 +1,6 @@
 ---
 imie: "Ania Filimowska"
-kolejnosc: 2
+kolejnosc: 4
 rola: "Antropolożka · dostęp linowy IRATA"
 zdjecie: "./ania-filimowska.jpg"
 opisZdjecia: "Ania Filimowska na drodze górskiej w otoczeniu skalnych turni"
@@ -15,4 +15,4 @@ przejscia:
   - "Into the Blue 7c, 500 m, Taghia, Maroko"
 ---
 
-Czeskie piaskowce – Labák, Adršpach i Teplice – to mój ukochany plac zabaw wspinaczkowych. Pomimo tej niekiedy trudnej miłości uwielbiam również odkrywać inne rejony. Staram się być wszechstronną wspinaczką i rozwijać się zarówno we wspinaniu sportowym, tradowym, jak i wysokogórskim. Wspinanie to dla mnie ucieczka od systemu i sposób na poznawanie świata z innej perspektywy. Z wykształcenia jestem antropolożką i kulturoznawczynią, zawodowo pracuję na morzu w dostępie linowym (IRATA L3), a w wolnym czasie piszę.
+Czeskie piaskowce — Labák, Adršpach i Teplice — to mój ukochany plac zabaw wspinaczkowych. Pomimo tej niekiedy trudnej miłości uwielbiam również odkrywać inne rejony. Staram się być wszechstronną wspinaczką i rozwijać się zarówno we wspinaniu sportowym, tradowym, jak i wysokogórskim. Wspinanie to dla mnie ucieczka od systemu i sposób na poznawanie świata z innej perspektywy. Z wykształcenia jestem antropolożką i kulturoznawczynią, zawodowo pracuję na morzu w dostępie linowym (IRATA L3), a w wolnym czasie piszę.

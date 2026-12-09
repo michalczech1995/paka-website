@@ -15,4 +15,4 @@ przejscia:
   - "Geroj Bojs IXb, Teplické skály, Czechy"
 ---
 
-Wspinaniem żyje od 20 lat, a bycie wszechstronną wspinaczką aż do emerytury jest jej celem. Uwielbia otaczać się piaskowcowymi turniami, choć jej serce zostało w Siuranie. Z wykształcenia jest geodetką, z zamiłowania — rękodzielniczką: „Czapkami Mocy” ubrała już ponad 10 000 wspinaczkowych głów. Ukończyła też Psychologię Sportu w nurcie Psychologii Pozytywnej i dziś pomaga wspinaczom dbać o to, co pod kaskiem.
+Wspinaniem żyje od 20 lat, a bycie wszechstronną wspinaczką aż do emerytury jest jej celem. Uwielbia otaczać się piaskowcowymi turniami, choć jej serce zostało w Siuranie. Z wykształcenia jest geodetką, z zamiłowania — rękodzielniczką: „Czapkami Mocy” ubrała już ponad 10 000 wspinaczkowych głów. Ukończyła też psychologię sportu w nurcie psychologii pozytywnej i dziś pomaga wspinaczom dbać o to, co pod kaskiem.

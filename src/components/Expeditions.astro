@@ -2,43 +2,122 @@
 // Sekcja „Wyjazdy i szkolenia”: trzy filary + karty wyjazdów.
 // Karty wyjazdów pochodzą z plików src/content/wyprawy/*.md (kolejność: pole `kolejnosc`).
 // Wyjazd ze statusem "najblizsza" jest wyróżniony ciemną kartą.
-import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
+// Karta pokazuje tylko pierwsze zdjęcie i tytuł; galeria i pełny opis otwierają się po kliknięciu.
+import { getCollection, getEntry, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import { jezyk, liczbaEn } from '../lib/jezyk';
+import { odmiana } from '../lib/odmiana';
+import { lataPlanowane } from '../data/strona';
 
-const filary = [
-  {
-    tytul: 'Szkolenia bezpieczeństwa',
-    tekst: 'Autoratownictwo, pierwsza pomoc, kursy lawinowe i lodowcowe — dla bezpieczeństwa w czasie wypraw wysokogórskich.',
-    ikona: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+const lang = jezyk(Astro.url);
+const t = {
+  pl: {
+    nad: 'Wyjazdy i szkolenia',
+    tytul: 'Wysoko stawiamy poprzeczkę',
+    wstep:
+      'Trudne drogi, wielkie ściany i nowe rejony, w których jeszcze nikt się nie wspinał. Jeździmy w kobiecych zespołach, ciśniemy razem i razem przesuwamy swoje granice — a szkolenia z bezpieczeństwa sprawiają, że możemy celować naprawdę wysoko.',
+    filary: [
+      ['Szkolenia bezpieczeństwa', 'Autoratownictwo, pierwsza pomoc, kursy lawinowe i lodowcowe — dla bezpieczeństwa w czasie wypraw wysokogórskich.'],
+      ['Wyjazdy wspinaczkowe', 'Uczestniczki wspinają się w kobiecych zespołach i podnoszą swoje kwalifikacje na realnych wyprawach.'],
+      ['Integracja', 'Budujemy zgrany i wzajemnie ufający sobie zespół — to fundament każdej udanej wyprawy.'],
+    ],
+    wPlanach: 'W planach',
+    wPrzygotowaniu: (rok: number) => `Plany na ${rok} są w przygotowaniu — wkrótce pokażemy tu kierunki i terminy.`,
+    wgRoku: 'Wyjazdy według roku',
+    zdjec: (n: number) => odmiana(n, ['zdjęcie', 'zdjęcia', 'zdjęć']),
+    wiecej: 'Zobacz zdjęcia i opis →',
+    poprzednieWyjazdy: 'Poprzednie wyjazdy',
+    nastepneWyjazdy: 'Następne wyjazdy',
+    zamknij: 'Zamknij',
+    powieksz: 'Powiększ zdjęcie',
+    powiekszone: 'Powiększone zdjęcie',
+    poprzednie: 'Poprzednie zdjęcie',
+    nastepne: 'Następne zdjęcie',
   },
-  {
-    tytul: 'Wyjazdy wspinaczkowe',
-    tekst: 'Uczestniczki wspinają się w kobiecych zespołach i podnoszą swoje kwalifikacje na realnych wyprawach.',
-    ikona: '<path d="M3 20 9 10l4 5 3-4 5 9H3Z"/><circle cx="7" cy="6" r="2"/>',
+  en: {
+    nad: 'Trips & training',
+    tytul: 'We set the bar high',
+    wstep:
+      'Hard routes, big walls and new areas where no one has climbed before. We travel in all-female teams, push each other hard and move our limits together — and our safety training lets us aim truly high.',
+    filary: [
+      ['Safety training', 'Self-rescue, first aid, avalanche and glacier courses — to keep us safe on high-mountain expeditions.'],
+      ['Climbing trips', 'Our members climb in all-female teams and build their skills on real expeditions.'],
+      ['Team building', 'We build a close-knit team that trusts each other — the foundation of every successful expedition.'],
+    ],
+    wPlanach: 'Planned',
+    wPrzygotowaniu: (rok: number) => `Our ${rok} plans are in the works — destinations and dates coming soon.`,
+    wgRoku: 'Trips by year',
+    zdjec: (n: number) => liczbaEn(n, 'photo', 'photos'),
+    wiecej: 'See photos and story →',
+    poprzednieWyjazdy: 'Previous trips',
+    nastepneWyjazdy: 'Next trips',
+    zamknij: 'Close',
+    powieksz: 'Enlarge photo',
+    powiekszone: 'Enlarged photo',
+    poprzednie: 'Previous photo',
+    nastepne: 'Next photo',
   },
-  {
-    tytul: 'Integracja',
-    tekst: 'Budujemy zgrany i wzajemnie ufający sobie zespół — to fundament każdej udanej wyprawy.',
-    ikona:
-      '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.8.4 5 2.7 5 5.5"/>',
-  },
+}[lang];
+
+const ikony = [
+  '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+  '<path d="M3 20 9 10l4 5 3-4 5 9H3Z"/><circle cx="7" cy="6" r="2"/>',
+  '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.8.4 5 2.7 5 5.5"/>',
 ];
+const filary = t.filary.map(([tytul, tekst], i) => ({ tytul, tekst, ikona: ikony[i] }));
 
 const wyprawy = await Promise.all(
   (await getCollection('wyprawy', ({ data }) => !data.ukryta))
     .sort((a, b) => a.data.kolejnosc - b.data.kolejnosc)
-    .map(async (w) => ({ ...w, Content: (await render(w)).Content })),
+    .map(async (w) => {
+      // Na angielskiej stronie teksty z src/content/en/wyprawy/<ta sama nazwa>.md (jeśli jest)
+      const en = lang === 'en' ? await getEntry('wyprawyEn', w.id) : undefined;
+      const data = {
+        ...w.data,
+        tytul: en?.data.tytul ?? w.data.tytul,
+        etykieta: en?.data.etykieta ?? w.data.etykieta,
+        kierunki: en?.data.kierunki ?? w.data.kierunki,
+        zdjecia: w.data.zdjecia.map((z, i) => ({ ...z, opis: en?.data.opisyZdjec?.[i] ?? z.opis })),
+      };
+      return {
+        id: w.id,
+        data,
+        Content: (await render(en?.body?.trim() ? en : w)).Content,
+        // duże wersje zdjęć do podglądu po kliknięciu
+        duze: await Promise.all(w.data.zdjecia.map((z) => getImage({ src: z.plik, width: 1800, format: 'webp' }))),
+      };
+    }),
 );
+
+// Zakładki: osobna dla każdego roku (od najnowszego) + „W planach” dla wyjazdów bez roku.
+// Rok jest „planowany” (inny styl zakładki), gdy jest w `lataPlanowane` w src/data/strona.ts
+// albo nie ma w nim jeszcze żadnego zrealizowanego wyjazdu.
+const lata = [...new Set([...wyprawy.filter((w) => w.data.rok).map((w) => w.data.rok!), ...lataPlanowane])].sort((a, b) => b - a);
+const zakladki = [
+  ...lata.map((rok) => {
+    const wyjazdy = wyprawy.filter((w) => w.data.rok === rok);
+    return {
+      id: `rok-${rok}`,
+      nazwa: String(rok),
+      rok,
+      wyjazdy,
+      plan: lataPlanowane.includes(rok) || wyjazdy.every((w) => w.data.status !== 'zrealizowana'),
+    };
+  }),
+  { id: 'w-planach', nazwa: t.wPlanach, rok: 0, plan: true, wyjazdy: wyprawy.filter((w) => !w.data.rok) },
+]
+  .filter((z) => z.wyjazdy.length > 0 || z.rok)
+  // najpierw lata z odbytymi wyjazdami (od najnowszego), po prawej lata z planami (od najbliższego), na końcu „W planach”
+  .sort((a, b) => Number(a.plan) - Number(b.plan) || (a.plan ? (a.rok || 9999) - (b.rok || 9999) : b.rok - a.rok));
+// Na start otwarta jest najnowsza zakładka z odbytymi wyjazdami (a nie z planami).
+const startowa = Math.max(0, zakladki.findIndex((z) => !z.plan));
 ---
 
 <section id="wyprawy">
   <div class="section-head">
-    <p class="eyebrow">Wyjazdy i szkolenia</p>
-    <h2>Bezpieczeństwo, wspólne wspinanie, integracja</h2>
-    <p>
-      W ramach PAKi realizujemy szkolenia zapewniające bezpieczeństwo uczestniczek podczas wypraw wysokogórskich
-      oraz organizujemy wyjazdy wspinaczkowe w kobiecych zespołach.
-    </p>
+    <p class="eyebrow">{t.nad}</p>
+    <h2>{t.tytul}</h2>
+    <p>{t.wstep}</p>
   </div>
 
   <div class="pillars">
@@ -53,12 +132,103 @@ const wyprawy = await Promise.all(
     }
   </div>
 
-  <div class="expeditions">
-    {
-      wyprawy.map(({ data: d, Content }) => (
-        <div class:list={['exp-card', { featured: d.status === 'najblizsza' }]}>
+  <!-- Zakładki z latami — kolejne lata dodają się same (pole `rok` w plikach wyjazdów) -->
+  <div class="exp-tabs-bar">
+    <div class="exp-tabs" role="tablist" aria-label={t.wgRoku}>
+      {
+        zakladki.map((z, i) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['exp-tab', { plan: z.plan }]}
+            id={`tab-${z.id}`}
+            aria-controls={`panel-${z.id}`}
+            aria-selected={i === startowa ? 'true' : 'false'}
+            tabindex={i === startowa ? 0 : -1}
+          >
+            {z.nazwa}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    zakladki.map((z, zi) => (
+      <div class="exp-panel" role="tabpanel" id={`panel-${z.id}`} aria-labelledby={`tab-${z.id}`} hidden={zi !== startowa}>
+        {z.wyjazdy.length === 0 && <p class="exp-empty">{t.wPrzygotowaniu(z.rok)}</p>}
+        <div class="exp-row-wrap" hidden={z.wyjazdy.length === 0}>
+          <div class="exp-row">
+            {z.wyjazdy.map(({ id, data: d }) => (
+              <article class:list={['exp-card', { featured: d.status === 'najblizsza' }]}>
+                {d.zdjecia.length > 0 && (
+                  <div class="exp-cover">
+                    <Image
+                      src={d.zdjecia[0].plik}
+                      alt={d.zdjecia[0].opis}
+                      widths={[400, 800]}
+                      sizes="(max-width: 640px) 85vw, (max-width: 980px) 50vw, 380px"
+                    />
+                    {d.zdjecia.length > 1 && <span class="exp-photos">{d.zdjecia.length} {t.zdjec(d.zdjecia.length)}</span>}
+                  </div>
+                )}
+                <div class="exp-summary">
+                  <span class="exp-tag">{d.etykieta}</span>
+                  <h3>
+                    {/* przycisk rozciągnięty na całą kartę — klik w dowolne miejsce otwiera szczegóły */}
+                    <button type="button" class="exp-open" data-modal={`wyjazd-${id}`}>
+                      {d.tytul}
+                    </button>
+                  </h3>
+                  <span class="exp-more" aria-hidden="true">{t.wiecej}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+          <button type="button" class="row-btn prev" aria-label={t.poprzednieWyjazdy}>‹</button>
+          <button type="button" class="row-btn next" aria-label={t.nastepneWyjazdy}>›</button>
+        </div>
+      </div>
+    ))
+  }
+
+  <!-- Szczegóły wyjazdu (otwierają się po kliknięciu karty): galeria + pełny opis -->
+  {
+    wyprawy.map(({ id, data: d, Content, duze }) => (
+      <dialog class="exp-modal" id={`wyjazd-${id}`} aria-labelledby={`tytul-${id}`}>
+        <button type="button" class="modal-close" aria-label={t.zamknij}>×</button>
+        {d.zdjecia.length > 0 && (
+          <div class="gallery">
+            <div class="gallery-track">
+              {d.zdjecia.map((z, i) => (
+                <button
+                  type="button"
+                  class="gallery-slide"
+                  data-full={duze[i].src}
+                  data-alt={z.opis}
+                  aria-label={`${t.powieksz}: ${z.opis}`}
+                >
+                  {/* rozmyte tło z tego samego zdjęcia — wypełnia boki, gdy zdjęcie nie zajmuje całej szerokości */}
+                  <Image class="slide-bg" src={z.plik} alt="" aria-hidden="true" widths={[600, 1200]} sizes="(max-width: 820px) 100vw, 780px" loading="lazy" />
+                  <Image class="slide-img" src={z.plik} alt={z.opis} widths={[600, 1200]} sizes="(max-width: 820px) 100vw, 780px" loading="lazy" />
+                </button>
+              ))}
+            </div>
+            {d.zdjecia.length > 1 && (
+              <>
+                <button type="button" class="gallery-nav prev" aria-label={t.poprzednie} disabled>‹</button>
+                <button type="button" class="gallery-nav next" aria-label={t.nastepne}>›</button>
+                <span class="gallery-count">
+                  <span class="gallery-current">1</span> / {d.zdjecia.length}
+                </span>
+              </>
+            )}
+          </div>
+        )}
+
+        <div class="exp-content">
           <span class="exp-tag">{d.etykieta}</span>
-          <h3>{d.tytul}</h3>
+          <h3 id={`tytul-${id}`}>{d.tytul}</h3>
           <div class="exp-body">
             <Content />
           </div>
@@ -81,24 +251,25 @@ const wyprawy = await Promise.all(
               ))}
             </ul>
           )}
-
-          {d.zdjecia.length > 0 && (
-            <div class:list={{ 'exp-photo-grid': d.zdjecia.length > 1 }}>
-              {d.zdjecia.map((z) => (
-                <div class="exp-photo">
-                  <Image src={z.plik} alt={z.opis} widths={[400, 800]} sizes="(max-width: 980px) 100vw, 380px" />
-                </div>
-              ))}
-            </div>
-          )}
         </div>
-      ))
-    }
-  </div>
+      </dialog>
+    ))
+  }
+
+  <!-- Powiększone zdjęcie (otwiera się po kliknięciu zdjęcia w karcie wyjazdu) -->
+  <dialog class="lightbox" aria-label={t.powiekszone}>
+    <figure>
+      <img alt="" />
+      <figcaption></figcaption>
+    </figure>
+    <button type="button" class="lb-close" aria-label={t.zamknij}>×</button>
+    <button type="button" class="lb-nav prev" aria-label={t.poprzednie}>‹</button>
+    <button type="button" class="lb-nav next" aria-label={t.nastepne}>›</button>
+  </dialog>
 </section>
 
 <style>
-  #wyprawy { background: var(--cream); }
+  #wyprawy { background: var(--white); }
 
   .pillars {
     max-width: 1180px;
@@ -108,9 +279,12 @@ const wyprawy = await Promise.all(
     grid-template-columns: repeat(3, 1fr);
     gap: 1.4rem;
   }
-  @media (max-width: 820px) { .pillars { grid-template-columns: 1fr; } }
+  @media (max-width: 820px) {
+    .pillars { grid-template-columns: 1fr; gap: 0.4rem; padding-bottom: 2.6rem; }
+    .pillars .pillar { padding: 1rem 0.4rem; }
+  }
   .pillar {
-    background: var(--cream);
+    background: transparent;
     border-radius: 4px;
     padding: 1.7rem 1.6rem;
     display: flex;
@@ -119,34 +293,182 @@ const wyprawy = await Promise.all(
   }
   .pillar svg { width: 26px; height: 26px; color: var(--pink-deep); }
   .pillar h3 { font-size: 1.05rem; font-family: var(--font-sans); font-weight: 700; }
-  .pillar p { font-size: 0.88rem; color: var(--ink-soft); }
+  .pillar p { font-size: 0.92rem; color: var(--ink-soft); }
 
-  .expeditions {
+  /* ---------- Zakładki z latami ---------- */
+  .exp-tabs-bar[hidden] { display: none; }
+  .exp-tabs-bar {
     max-width: 1180px;
     margin: 0 auto;
-    padding: 0 24px 5rem;
-    display: grid;
-    grid-template-columns: 1fr 1.15fr 1fr;
-    gap: 1.6rem;
-    align-items: start;
+    padding: 0 24px 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
   }
-  @media (max-width: 980px) { .expeditions { grid-template-columns: 1fr; } }
+  .exp-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .exp-tab {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+  .exp-tab:hover { border-color: var(--pink); color: var(--pink-deep); }
+  .exp-tab[aria-selected='true'] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  /* Zakładka z planami — przerywana różowa ramka, bo tych wyjazdów jeszcze nie było */
+  .exp-tab.plan { border-style: dashed; border-color: var(--pink); color: var(--pink-deep); background: var(--white); }
+  .exp-tab.plan[aria-selected='true'] { background: var(--pink-soft); border-color: var(--pink-deep); color: var(--ink); }
+  .exp-empty {
+    margin: 0.4rem 24px 0;
+    padding: 2.6rem 1.5rem;
+    border: 1.5px dashed var(--pink);
+    border-radius: 4px;
+    background: var(--pink-soft);
+    text-align: center;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+  }
+  .exp-row-wrap[hidden] { display: none; }
 
+  /* ---------- Rząd kart przewijany w bok ---------- */
+  /* pod rzędem kart jest już 1.6rem (miejsce na cień), więc odejmujemy je od wspólnego odstępu */
+  .exp-panel { max-width: 1180px; margin: 0 auto; padding: 0 0 calc(var(--odstep-sekcji) - 1.6rem); }
+  .exp-row-wrap { position: relative; }
+  .exp-row {
+    display: flex;
+    gap: 1.6rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scroll-padding: 0 24px;
+    padding: 0.4rem 24px 1.6rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .exp-row > :global(*) { scroll-snap-align: start; }
+  /* 3 karty widoczne na komputerze, 2 na tablecie, na telefonie jedna z „zajawką” następnej */
+  .exp-card { flex: 0 0 calc((100% - 48px - 2 * 1.6rem) / 3); }
+  @media (max-width: 980px) { .exp-card { flex-basis: calc((100% - 48px - 1.6rem) / 2); } }
+  @media (max-width: 640px) {
+    .exp-row { gap: 1rem; }
+    .exp-card { flex-basis: 85%; }
+  }
+
+  /* Strzałki po bokach rzędu */
+  .row-btn {
+    position: absolute;
+    top: 38%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 1.8rem;
+    line-height: 1;
+    padding-bottom: 0.2rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: background 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+  }
+  .row-btn:hover { background: var(--ink); color: var(--white); }
+  .row-btn.prev { left: 4px; }
+  .row-btn.next { right: 4px; }
+  .row-btn:disabled,
+  .row-btn[hidden] { opacity: 0; pointer-events: none; }
+  @media (max-width: 640px) {
+    .row-btn { width: 2.5rem; height: 2.5rem; font-size: 1.5rem; }
+  }
+
+  /* ---------- Karta wyjazdu (skrót: zdjęcie + tytuł) ---------- */
   .exp-card {
+    position: relative;
     border: 1px solid var(--line);
     border-radius: 4px;
-    padding: 1.8rem;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
     background: var(--white);
-    height: 100%;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
   }
-  .exp-card.featured {
+  .exp-card:hover,
+  .exp-card:focus-within { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .exp-card.featured { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .exp-cover { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream-2); }
+  .exp-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .exp-card:hover .exp-cover img { transform: scale(1.04); }
+  .exp-photos {
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
     background: var(--ink);
     color: var(--white);
-    border-color: var(--ink);
+    opacity: 0.85;
+  }
+  .exp-summary { padding: 1.3rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
+  .exp-summary h3 { font-size: 1.3rem; }
+  .exp-open {
+    all: unset;
+    cursor: pointer;
+  }
+  .exp-open::after { content: ''; position: absolute; inset: 0; }
+  .exp-open:focus-visible { outline: none; }
+  .exp-card:has(.exp-open:focus-visible) { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .exp-more { margin-top: auto; font-size: 0.82rem; font-weight: 700; color: var(--pink-deep); }
+  .featured .exp-more { color: var(--pink); }
+
+  /* ---------- Okno ze szczegółami wyjazdu ---------- */
+  .exp-modal {
+    width: min(780px, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--ink);
+    overflow-y: auto;
     box-shadow: var(--shadow);
+  }
+  .exp-modal::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .modal-close {
+    position: sticky;
+    top: 0.7rem;
+    float: right;
+    margin: 0.7rem 0.7rem -3.1rem 0;
+    z-index: 3;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    border: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .modal-close:hover { background: var(--ink); color: var(--white); }
+  .exp-content { padding: 1.6rem 1.8rem 1.9rem; display: flex; flex-direction: column; gap: 1rem; }
+  .exp-content h3 { font-size: 1.5rem; }
+  @media (max-width: 640px) {
+    .exp-modal { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border-radius: 0; }
+    .exp-content { padding: 1.3rem 1.2rem 1.6rem; }
   }
   .exp-tag {
     align-self: flex-start;
@@ -160,19 +482,129 @@ const wyprawy = await Promise.all(
     color: var(--pink-deep);
   }
   .featured .exp-tag { background: var(--pink); color: var(--white); }
-  .exp-card h3 { font-size: 1.35rem; }
   .featured h3 { color: var(--white); }
 
   /* :global — bo akapity pochodzą z pliku .md */
   .exp-body { display: flex; flex-direction: column; gap: 1rem; }
   .exp-body :global(p) { font-size: 0.9rem; color: var(--ink-soft); }
-  .featured .exp-body :global(p) { color: rgba(255, 255, 255, 0.78); }
-  .featured .exp-body :global(strong) { color: var(--white); }
 
-  .exp-photo { border-radius: 3px; overflow: hidden; aspect-ratio: 4 / 3; }
-  .exp-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .exp-photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-  .exp-photo-grid .exp-photo { aspect-ratio: 1 / 1; }
+  /* ---------- Galeria zdjęć w karcie (przewijana w bok) ---------- */
+  .gallery { position: relative; background: var(--cream-2); }
+  .gallery-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .gallery-track::-webkit-scrollbar { display: none; }
+  /* Zdjęcie zawsze widoczne w całości (pionowe i poziome), boki wypełnia rozmyte tło */
+  .gallery-slide {
+    position: relative;
+    flex: 0 0 100%;
+    height: min(72vh, 640px);
+    scroll-snap-align: start;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--ink);
+    cursor: zoom-in;
+  }
+  .gallery-slide :global(.slide-img) { position: relative; width: 100%; height: 100%; object-fit: contain; }
+  .gallery-slide :global(.slide-bg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(24px) brightness(0.7);
+    transform: scale(1.15);
+  }
+  @media (max-width: 640px) {
+    .gallery-slide { height: 62vh; }
+  }
+  .gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    border: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    opacity: 0.9;
+    transition: opacity 0.2s ease, background 0.2s ease;
+  }
+  .gallery-nav:hover { opacity: 1; background: var(--pink-soft); }
+  .gallery-nav:disabled { opacity: 0; pointer-events: none; }
+  .gallery-nav.prev { left: 0.7rem; }
+  .gallery-nav.next { right: 0.7rem; }
+  .gallery-count {
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--white);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  /* ---------- Powiększone zdjęcie ---------- */
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--ink);
+    color: var(--white);
+  }
+  .lightbox::backdrop { background: var(--ink); }
+  .lightbox figure {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    padding: 3.5rem 4.5rem 2rem;
+  }
+  .lightbox img { max-width: 100%; max-height: calc(100% - 2.5rem); object-fit: contain; }
+  .lightbox figcaption { font-size: 0.9rem; opacity: 0.8; text-align: center; }
+  .lb-close,
+  .lb-nav {
+    position: absolute;
+    border: 0;
+    background: none;
+    color: var(--white);
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.8;
+  }
+  .lb-close:hover,
+  .lb-nav:hover { opacity: 1; color: var(--pink); }
+  .lb-close { top: 0.8rem; right: 1.2rem; font-size: 2.6rem; }
+  .lb-nav { top: 50%; transform: translateY(-50%); font-size: 3.4rem; padding: 1rem; }
+  .lb-nav.prev { left: 0.4rem; }
+  .lb-nav.next { right: 0.4rem; }
+  .lb-nav[hidden] { display: none; }
+  @media (max-width: 600px) {
+    .lightbox figure { padding: 3.5rem 0.8rem 1.5rem; }
+    .lb-nav { top: auto; bottom: 0.4rem; transform: none; font-size: 2.6rem; }
+  }
 
   .route-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
   .route-chip {
@@ -198,3 +630,155 @@ const wyprawy = await Promise.all(
   .place { font-weight: 700; }
   .country { color: var(--ink-soft); font-size: 0.82rem; }
 </style>
+
+<script>
+  // Zakładki z latami i przewijanie rzędu kart strzałkami.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.exp-tab')];
+  const wraps = [...document.querySelectorAll<HTMLElement>('.exp-row-wrap')];
+
+  function updateRowNav(wrap: HTMLElement) {
+    const row = wrap.querySelector<HTMLElement>('.exp-row')!;
+    if (!row.clientWidth) return; // zakładka ukryta
+    const prev = wrap.querySelector<HTMLButtonElement>('.row-btn.prev')!;
+    const next = wrap.querySelector<HTMLButtonElement>('.row-btn.next')!;
+    const max = row.scrollWidth - row.clientWidth;
+    prev.hidden = next.hidden = max < 4;
+    prev.disabled = row.scrollLeft < 4;
+    next.disabled = row.scrollLeft > max - 4;
+  }
+  const updateAll = () => wraps.forEach(updateRowNav);
+
+  wraps.forEach((wrap) => {
+    const row = wrap.querySelector<HTMLElement>('.exp-row')!;
+    const scrollRow = (dir: number) => {
+      const card = row.querySelector<HTMLElement>('.exp-card');
+      if (card) row.scrollBy({ left: dir * (card.offsetWidth + 16) });
+    };
+    wrap.querySelector('.row-btn.prev')!.addEventListener('click', () => scrollRow(-1));
+    wrap.querySelector('.row-btn.next')!.addEventListener('click', () => scrollRow(1));
+    row.addEventListener('scroll', () => updateRowNav(wrap), { passive: true });
+  });
+
+  function selectTab(tab: HTMLButtonElement) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+    });
+    document.querySelector<HTMLElement>('.exp-panel:not([hidden]) .exp-row')?.scrollTo({ left: 0, behavior: 'instant' });
+    updateAll();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const t = tabs[(i + d + tabs.length) % tabs.length];
+      t.focus();
+      selectTab(t);
+    });
+  });
+  window.addEventListener('resize', updateAll);
+  updateAll();
+
+  // Okno ze szczegółami wyjazdu: otwiera się po kliknięciu karty.
+  document.querySelectorAll<HTMLButtonElement>('.exp-open').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const modal = document.getElementById(btn.dataset.modal!) as HTMLDialogElement;
+      modal.showModal();
+      modal.scrollTop = 0;
+      const track = modal.querySelector<HTMLElement>('.gallery-track');
+      track?.scrollTo({ left: 0, behavior: 'instant' });
+      modal.querySelector('.gallery')?.dispatchEvent(new Event('refresh'));
+    }),
+  );
+  document.querySelectorAll<HTMLDialogElement>('.exp-modal').forEach((modal) => {
+    modal.querySelector('.modal-close')!.addEventListener('click', () => modal.close());
+    // klik w przyciemnione tło zamyka okno
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        const r = modal.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) modal.close();
+      }
+    });
+  });
+
+  // Galerie w oknach wyjazdów: strzałki, licznik zdjęć i powiększanie po kliknięciu.
+  const lightbox = document.querySelector<HTMLDialogElement>('.lightbox')!;
+  const lbImg = lightbox.querySelector('img')!;
+  const lbCaption = lightbox.querySelector('figcaption')!;
+  const lbPrev = lightbox.querySelector<HTMLButtonElement>('.lb-nav.prev')!;
+  const lbNext = lightbox.querySelector<HTMLButtonElement>('.lb-nav.next')!;
+  let slides: HTMLElement[] = [];
+  let current = 0;
+
+  function show(i: number) {
+    current = (i + slides.length) % slides.length;
+    const s = slides[current];
+    lbImg.src = s.dataset.full!;
+    lbImg.alt = s.dataset.alt!;
+    // pod zdjęciem tylko licznik (opis zdjęcia zostaje jako tekst alternatywny)
+    lbCaption.textContent = slides.length > 1 ? `${current + 1} / ${slides.length}` : '';
+  }
+
+  document.querySelectorAll<HTMLElement>('.gallery').forEach((gallery) => {
+    const track = gallery.querySelector<HTMLElement>('.gallery-track')!;
+    const items = [...gallery.querySelectorAll<HTMLElement>('.gallery-slide')];
+    const prev = gallery.querySelector<HTMLButtonElement>('.gallery-nav.prev');
+    const next = gallery.querySelector<HTMLButtonElement>('.gallery-nav.next');
+    const counter = gallery.querySelector('.gallery-current');
+
+    const index = () => Math.round(track.scrollLeft / track.clientWidth);
+    const update = () => {
+      if (!track.clientWidth) return; // galeria w ukrytej zakładce
+      const i = index();
+      if (counter) counter.textContent = String(i + 1);
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === items.length - 1;
+    };
+    const go = (i: number) => track.scrollTo({ left: i * track.clientWidth });
+
+    prev?.addEventListener('click', () => go(index() - 1));
+    next?.addEventListener('click', () => go(index() + 1));
+    track.addEventListener('scroll', update, { passive: true });
+    gallery.addEventListener('refresh', update);
+    // strzałki ← → na klawiaturze przesuwają zdjęcia w otwartym oknie wyjazdu
+    gallery.closest('dialog')?.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      go(Math.min(items.length - 1, Math.max(0, index() + (e.key === 'ArrowRight' ? 1 : -1))));
+    });
+    update();
+
+    items.forEach((item, i) =>
+      item.addEventListener('click', () => {
+        slides = items;
+        lbPrev.hidden = lbNext.hidden = items.length < 2;
+        show(i);
+        lightbox.showModal();
+      }),
+    );
+  });
+
+  lbPrev.addEventListener('click', () => show(current - 1));
+  lbNext.addEventListener('click', () => show(current + 1));
+  lightbox.querySelector('.lb-close')!.addEventListener('click', () => lightbox.close());
+  // klik w tło (poza zdjęciem) zamyka podgląd
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target === lightbox.querySelector('figure')) lightbox.close();
+  });
+  lightbox.addEventListener('keydown', (e) => {
+    if (slides.length < 2) return;
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  // przesuwanie palcem na telefonie
+  let startX = 0;
+  lightbox.addEventListener('touchstart', (e) => (startX = e.touches[0].clientX), { passive: true });
+  lightbox.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (slides.length > 1 && Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+  });
+</script>

@@ -1,17 +1,22 @@
 ---
 // Różowy pasek z liczbami. Dane: src/data/strona.ts
 import { getCollection } from 'astro:content';
-import { statystyki } from '../data/strona';
+import { statystyki, liczbaUczestniczek as wpisana } from '../data/strona';
 import { odmiana } from '../lib/odmiana';
+import { jezyk, liczbaEn } from '../lib/jezyk';
 
-const liczbaUczestniczek = (await getCollection('uczestniczki', ({ data }) => !data.ukryta)).length;
+const en = jezyk(Astro.url) === 'en';
+
+const liczbaUczestniczek = wpisana ?? (await getCollection('uczestniczki', ({ data }) => !data.ukryta)).length;
 
 const wszystkie = [
   {
     liczba: String(liczbaUczestniczek),
-    opis: odmiana(liczbaUczestniczek, ['uczestniczka', 'uczestniczki', 'uczestniczek']),
+    opis: en
+      ? liczbaEn(liczbaUczestniczek, 'member', 'members')
+      : odmiana(liczbaUczestniczek, ['uczestniczka', 'uczestniczki', 'uczestniczek']),
   },
-  ...statystyki,
+  ...statystyki.map((s) => ({ liczba: s.liczba, opis: en ? s.opisEn : s.opis })),
 ];
 ---
 
@@ -49,14 +54,17 @@ const wszystkie = [
   .label {
     display: block;
     margin-top: 0.35rem;
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--white);
     font-weight: 600;
   }
+  /* Na telefonie: przy 3 liczbach zostają w jednym rzędzie, przy 4 — dwa rzędy po dwie */
   @media (max-width: 700px) {
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .stat:nth-child(odd) { border-left: none; }
+    .stat { padding: 1.6rem 0.5rem; }
+    .label { font-size: 0.62rem; letter-spacing: 0.06em; }
+    .stats[style*='--kolumny:4'] { grid-template-columns: repeat(2, 1fr); }
+    .stats[style*='--kolumny:4'] .stat:nth-child(odd) { border-left: none; }
   }
 </style>

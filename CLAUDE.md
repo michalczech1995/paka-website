@@ -49,7 +49,8 @@ src/
   components/          ← sekcje strony (Hero, About, Participants, Expeditions, Sponsoring, Contact, Footer, Nav)
   assets/              ← logo i zdjęcia sekcji (hero, o nas, sponsoring, kontakt)
   styles/global.css    ← kolory (zmienne CSS), fonty, przyciski
-  pages/index.astro    ← kolejność sekcji na stronie
+  pages/index.astro    ← kolejność sekcji na stronie (wersja /en/ używa tej samej strony)
+  lib/jezyk.ts         ← rozpoznawanie języka (PL/EN) po adresie
   content.config.ts    ← jakie pola muszą mieć pliki uczestniczek i wypraw
 public/                ← favicon (pliki kopiowane 1:1)
 ```
@@ -58,7 +59,7 @@ public/                ← favicon (pliki kopiowane 1:1)
 
 - Menu u góry → [src/components/Nav.astro](src/components/Nav.astro)
 - Duże zdjęcie, hasło „Kobiece zespoły…” → [src/components/Hero.astro](src/components/Hero.astro)
-- Różowy pasek z liczbami → [src/data/strona.ts](src/data/strona.ts) (`statystyki`). Liczba uczestniczek liczy się sama.
+- Różowy pasek z liczbami → [src/data/strona.ts](src/data/strona.ts) (`statystyki`). Liczba uczestniczek jest wpisana w `liczbaUczestniczek` (ustaw `null`, żeby liczyła się sama z plików).
 - „Kim jesteśmy” / „Co nas motywuje” → [src/components/About.astro](src/components/About.astro)
 - Karty uczestniczek → `src/content/uczestniczki/*.md`
 - Trzy filary (szkolenia, wyjazdy, integracja) → [src/components/Expeditions.astro](src/components/Expeditions.astro) (tablica `filary`)
@@ -69,13 +70,22 @@ public/                ← favicon (pliki kopiowane 1:1)
 - Kolory, fonty → [src/styles/global.css](src/styles/global.css)
 - Tytuł strony i opis dla Google / podglądu linku → [src/layouts/Layout.astro](src/layouts/Layout.astro)
 
+## Wersja angielska
+
+Strona ma dwie wersje: polską (`/`) i angielską (`/en/`). Przełącznik PL | EN jest w menu u góry.
+- Teksty sekcji (nagłówki, przyciski, opisy) są w komponentach w obiekcie `t = { pl: {...}, en: {...} }` — zmieniając tekst polski, popraw też angielski obok.
+- Angielskie opisy uczestniczek i wyjazdów: `src/content/en/uczestniczki/` i `src/content/en/wyprawy/` — plik o **tej samej nazwie** co polski, tylko z przetłumaczonymi tekstami (zdjęcia, kolejność, rok itp. biorą się z polskiego pliku). Brak pliku albo pola = na angielskiej stronie pokaże się tekst polski.
+- Statystyki po angielsku: pole `opisEn` w [src/data/strona.ts](src/data/strona.ts).
+- Przy dodawaniu uczestniczki lub wyjazdu **zawsze** dodaj też plik angielski (przetłumacz sam) i powiedz o tym osobie.
+- Teksty angielskie: cudzysłowy “…”, apostrof ’.
+
 ## Typowe zadania
 
 ### Dodanie uczestniczki
 1. Zdjęcie zapisz jako `src/content/uczestniczki/imie-nazwisko.jpg` (bez polskich znaków i spacji w nazwie, pionowe, proporcje ok. 4:5, min. 640 px szerokości).
 2. Skopiuj istniejący plik `.md` jako wzór, zmień wszystkie pola, ustaw `kolejnosc`.
 3. Opis (bio) to tekst pod drugim `---`.
-4. Liczba w różowym pasku i nagłówek „N kobiet, jeden cel” zaktualizują się same.
+4. Liczba w różowym pasku i nagłówek „N kobiet, jeden cel” biorą się z `liczbaUczestniczek` w [src/data/strona.ts](src/data/strona.ts) — zapytaj, czy ją zwiększyć (albo ustaw `null`, żeby liczyła się sama).
 
 Gdy osoba poda tylko część danych, dopytaj o brakujące pola: imię i nazwisko, rola/zawód, cytat, wyróżniona droga, 3 przejścia, opis, zdjęcie.
 
@@ -86,8 +96,9 @@ Ukrycie tymczasowe: dodaj `ukryta: true` w pliku. Usunięcie: usuń `.md` i `.jp
 Pole `kolejnosc` w plikach `.md` (mniejsza liczba = wcześniej).
 
 ### Nowy wyjazd / zmiana statusu wyjazdu
-Pliki w `src/content/wyprawy/`. `status`: `zrealizowana` | `najblizsza` (ciemna, wyróżniona karta) | `planowana`. `etykieta` to tekst w różowej „pigułce” nad tytułem. Pola opcjonalne: `drogi` (pigułki z nazwami dróg), `kierunki` (lista miejsce/kraj), `zdjecia` (1 zdjęcie = duże, 2+ = siatka).
-Układ jest na 3 kolumny (środkowa szersza). Przy więcej niż 3 wyjazdach zaproponuj ukrycie starszych (`ukryta: true`) albo zmianę układu.
+Pliki w `src/content/wyprawy/`. `status`: `zrealizowana` | `najblizsza` (ciemna, wyróżniona karta) | `planowana`. `etykieta` to tekst w różowej „pigułce” nad tytułem. Pola opcjonalne: `drogi` (pigułki z nazwami dróg), `kierunki` (lista miejsce/kraj), `zdjecia` (na karcie widać tylko pierwsze zdjęcie i tytuł; po kliknięciu karty otwiera się okno z galerią — strzałki, licznik, powiększanie zdjęcia — oraz pełnym opisem i drogami). Żeby dodać zdjęcie do wyjazdu, skopiuj plik do `src/content/wyprawy/` i dopisz go do listy `zdjecia` z opisem.
+Pole `rok` (np. `rok: 2026`) przypisuje wyjazd do zakładki z tym rokiem nad kartami; zakładki lat tworzą się same. Od lewej stoją lata z odbytymi wyjazdami (od najnowszego), a po prawej lata z planami — ich zakładki mają przerywaną różową ramkę. Rok jest „planowany”, gdy jest na liście `lataPlanowane` w [src/data/strona.ts](src/data/strona.ts) (taka zakładka pokazuje się od razu, a dopóki nie ma w niej wyjazdów, widać napis „Plany na … są w przygotowaniu”) albo gdy nie ma w nim żadnego wyjazdu ze statusem `zrealizowana`. Gdy rok się odbędzie, usuń go z `lataPlanowane`. Wyjazdy bez roku trafiają do zakładki „W planach”. W zakładce karty stoją w rzędzie przewijanym w bok strzałkami po bokach (3 widoczne na komputerze), kolejność w rzędzie ustala `kolejnosc` — chronologicznie, od najwcześniejszego miesiąca po lewej (mniejsza liczba = bardziej na lewo).
+Zdjęcia z telefonu przed dodaniem zmniejsz do ok. 1800 px dłuższego boku i usuń z nich dane EXIF (lokalizację GPS).
 
 ### Zdjęcia
 - Wrzucone zdjęcia wkładaj do `src/`, nie do `public/`. Astro samo je zmniejszy i zamieni na WebP.

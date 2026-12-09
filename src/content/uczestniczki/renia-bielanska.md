@@ -1,6 +1,6 @@
 ---
 imie: "Renia Bielańska"
-kolejnosc: 14
+kolejnosc: 1
 rola: "Historyczka sztuki i trenerka NVC"
 zdjecie: "./renia-bielanska.jpg"
 opisZdjecia: "Renia Bielańska podczas skiturowej wyprawy w górach"
