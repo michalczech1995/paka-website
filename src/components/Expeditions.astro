@@ -26,6 +26,7 @@ const t = {
     wgRoku: 'Wyjazdy według roku',
     zdjec: (n: number) => odmiana(n, ['zdjęcie', 'zdjęcia', 'zdjęć']),
     wiecej: 'Zobacz zdjęcia i opis →',
+    wiecejBezZdjec: 'Zobacz opis →',
     poprzednieWyjazdy: 'Poprzednie wyjazdy',
     nastepneWyjazdy: 'Następne wyjazdy',
     zamknij: 'Zamknij',
@@ -49,6 +50,7 @@ const t = {
     wgRoku: 'Trips by year',
     zdjec: (n: number) => liczbaEn(n, 'photo', 'photos'),
     wiecej: 'See photos and story →',
+    wiecejBezZdjec: 'Read more →',
     poprzednieWyjazdy: 'Previous trips',
     nastepneWyjazdy: 'Next trips',
     zamknij: 'Close',
@@ -172,6 +174,13 @@ const startowa = Math.max(0, zakladki.findIndex((z) => !z.plan));
                     {d.zdjecia.length > 1 && <span class="exp-photos">{d.zdjecia.length} {t.zdjec(d.zdjecia.length)}</span>}
                   </div>
                 )}
+                {/* wyjazd bez zdjęć (np. planowany): różowe tło z zarysem gór i nazwą miesiąca z etykiety */}
+                {d.zdjecia.length === 0 && (
+                  <div class="exp-cover exp-cover-plan" aria-hidden="true">
+                    <svg viewBox="0 0 200 100" fill="currentColor"><path d="M0 100 L55 35 L80 60 L120 10 L200 100Z" /></svg>
+                    <span>{d.etykieta.replace(/\s*\d{4}$/, '')}</span>
+                  </div>
+                )}
                 <div class="exp-summary">
                   <span class="exp-tag">{d.etykieta}</span>
                   <h3>
@@ -180,7 +189,7 @@ const startowa = Math.max(0, zakladki.findIndex((z) => !z.plan));
                       {d.tytul}
                     </button>
                   </h3>
-                  <span class="exp-more" aria-hidden="true">{t.wiecej}</span>
+                  <span class="exp-more" aria-hidden="true">{d.zdjecia.length > 0 ? t.wiecej : t.wiecejBezZdjec}</span>
                 </div>
               </article>
             ))}
@@ -408,6 +417,14 @@ const startowa = Math.max(0, zakladki.findIndex((z) => !z.plan));
   .exp-cover { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream-2); }
   .exp-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
   .exp-card:hover .exp-cover img { transform: scale(1.04); }
+  .exp-cover-plan {
+    display: flex;
+    align-items: flex-end;
+    padding: 1.4rem 1.5rem;
+    background: linear-gradient(150deg, var(--pink-soft), var(--cream-2));
+  }
+  .exp-cover-plan svg { position: absolute; right: -10px; bottom: -6px; width: 70%; color: var(--pink-deep); opacity: 0.22; }
+  .exp-cover-plan span { position: relative; font-family: var(--font-serif); font-size: clamp(2.3rem, 4vw, 3.2rem); line-height: 1; color: var(--pink-deep); }
   .exp-photos {
     position: absolute;
     right: 0.7rem;

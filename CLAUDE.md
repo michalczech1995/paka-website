@@ -46,7 +46,7 @@ src/
     uczestniczki/      ← jedna uczestniczka = plik .md + zdjęcie .jpg o tej samej nazwie
     wyprawy/           ← jeden wyjazd = plik .md (+ zdjęcia obok)
   data/strona.ts       ← statystyki, telefony, www, Instagram/Facebook
-  components/          ← sekcje strony (Hero, About, Participants, Expeditions, Sponsoring, Contact, Footer, Nav)
+  components/          ← sekcje strony (Hero, About, Participants, Expeditions, Initiatives, Sponsoring, Faq, Contact, Footer, Nav)
   assets/              ← logo i zdjęcia sekcji (hero, o nas, sponsoring, kontakt)
   styles/global.css    ← kolory (zmienne CSS), fonty, przyciski
   pages/index.astro    ← kolejność sekcji na stronie (wersja /en/ używa tej samej strony)
@@ -64,6 +64,7 @@ public/                ← favicon (pliki kopiowane 1:1)
 - Karty uczestniczek → `src/content/uczestniczki/*.md`
 - Trzy filary (szkolenia, wyjazdy, integracja) → [src/components/Expeditions.astro](src/components/Expeditions.astro) (tablica `filary`)
 - Karty wyjazdów → `src/content/wyprawy/*.md`
+- „Inicjatywy” (otwarta grupa, prelekcje, meeting wspinaczkowy) → [src/components/Initiatives.astro](src/components/Initiatives.astro); link do grupy na Facebooku: `grupaFacebook` w [src/data/strona.ts](src/data/strona.ts) (pusty = brak przycisku „Dołącz do grupy”)
 - „Zostań sponsorem” → [src/components/Sponsoring.astro](src/components/Sponsoring.astro)
 - Kontakt, telefony, social media → [src/data/strona.ts](src/data/strona.ts) + [src/components/Contact.astro](src/components/Contact.astro)
 - Stopka → [src/components/Footer.astro](src/components/Footer.astro)
@@ -96,7 +97,7 @@ Ukrycie tymczasowe: dodaj `ukryta: true` w pliku. Usunięcie: usuń `.md` i `.jp
 Pole `kolejnosc` w plikach `.md` (mniejsza liczba = wcześniej).
 
 ### Nowy wyjazd / zmiana statusu wyjazdu
-Pliki w `src/content/wyprawy/`. `status`: `zrealizowana` | `najblizsza` (ciemna, wyróżniona karta) | `planowana`. `etykieta` to tekst w różowej „pigułce” nad tytułem. Pola opcjonalne: `drogi` (pigułki z nazwami dróg), `kierunki` (lista miejsce/kraj), `zdjecia` (na karcie widać tylko pierwsze zdjęcie i tytuł; po kliknięciu karty otwiera się okno z galerią — strzałki, licznik, powiększanie zdjęcia — oraz pełnym opisem i drogami). Żeby dodać zdjęcie do wyjazdu, skopiuj plik do `src/content/wyprawy/` i dopisz go do listy `zdjecia` z opisem.
+Pliki w `src/content/wyprawy/`. `status`: `zrealizowana` | `najblizsza` (ciemna, wyróżniona karta) | `planowana`. `etykieta` to tekst w różowej „pigułce” nad tytułem. Pola opcjonalne: `drogi` (pigułki z nazwami dróg), `kierunki` (lista miejsce/kraj), `zdjecia` (na karcie widać tylko pierwsze zdjęcie i tytuł; po kliknięciu karty otwiera się okno z galerią — strzałki, licznik, powiększanie zdjęcia — oraz pełnym opisem i drogami). Żeby dodać zdjęcie do wyjazdu, skopiuj plik do `src/content/wyprawy/` i dopisz go do listy `zdjecia` z opisem. Wyjazd bez zdjęć (np. planowany) ma na karcie różowe tło z zarysem gór i nazwą miesiąca wziętą z `etykieta` (bez roku); gdy dodasz zdjęcia, pokażą się zamiast niego. `etykieta` to sam miesiąc i rok, np. „Maj 2027” (bez „Szkolenie”), a nazwy kursów piszemy bez miejscowości.
 Pole `rok` (np. `rok: 2026`) przypisuje wyjazd do zakładki z tym rokiem nad kartami; zakładki lat tworzą się same. Od lewej stoją lata z odbytymi wyjazdami (od najnowszego), a po prawej lata z planami — ich zakładki mają przerywaną różową ramkę. Rok jest „planowany”, gdy jest na liście `lataPlanowane` w [src/data/strona.ts](src/data/strona.ts) (taka zakładka pokazuje się od razu, a dopóki nie ma w niej wyjazdów, widać napis „Plany na … są w przygotowaniu”) albo gdy nie ma w nim żadnego wyjazdu ze statusem `zrealizowana`. Gdy rok się odbędzie, usuń go z `lataPlanowane`. Wyjazdy bez roku trafiają do zakładki „W planach”. W zakładce karty stoją w rzędzie przewijanym w bok strzałkami po bokach (3 widoczne na komputerze), kolejność w rzędzie ustala `kolejnosc` — chronologicznie, od najwcześniejszego miesiąca po lewej (mniejsza liczba = bardziej na lewo).
 Zdjęcia z telefonu przed dodaniem zmniejsz do ok. 1800 px dłuższego boku i usuń z nich dane EXIF (lokalizację GPS).
 

@@ -41,3 +41,7 @@ export const social = {
   // Gdy `url` jest pusty, na stronie pokazuje się sam napis bez linku.
   facebook: { nazwa: 'PAKa — Facebook', url: 'https://www.facebook.com/profile.php?id=61581744434964' },
 };
+
+// Sekcja „Inicjatywy”: link do grupy na Facebooku dla dziewczyn spoza kadry.
+// Gdy pusty — przycisk „Dołącz do grupy” się nie pokazuje.
+export const grupaFacebook = 'https://www.facebook.com/groups/1642792360099939/';

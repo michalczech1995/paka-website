@@ -17,6 +17,7 @@ const t = {
   <div class="foot-brand">
     <Image src={logoBiale} alt="PAKa" height={44} />
     <span>{t.nazwa}</span>
+    {!en && <a class="foot-doc" href="/regulamin">Regulamin</a>}
   </div>
   <div class="foot-partners" aria-labelledby="partnerzy-tytul">
     <span class="foot-label" id="partnerzy-tytul">{t.wspieraja}</span>
@@ -45,6 +46,8 @@ const t = {
     font-size: 0.8rem;
   }
   .foot-brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--white); }
+  .foot-doc { margin-left: 0.8rem; color: rgba(255, 255, 255, 0.65); font-weight: 500; text-decoration: none; transition: color 0.15s; }
+  .foot-doc:hover { color: var(--pink); }
   .foot-brand img { height: 22px; width: auto; }
   .foot-partners { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.8rem; }
   .foot-label { font-weight: 700; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pink); }

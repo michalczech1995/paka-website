@@ -1,9 +1,9 @@
 ---
-tytul: "Kurs autoratownictwa, Będkowice"
+tytul: "Kurs autoratownictwa"
 rok: 2026
 kolejnosc: 1
 status: "zrealizowana"
-etykieta: "Szkolenie · marzec 2026"
+etykieta: "Marzec 2026"
 zdjecia:
   - plik: "./autoratownictwo-3.jpg"
     opis: "Uczestniczka ćwiczy techniki linowe na skale"

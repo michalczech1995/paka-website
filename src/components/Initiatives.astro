@@ -1,0 +1,227 @@
+---
+// Sekcja „Inicjatywy” (pod „Wyjazdami”): co robimy dla innych kobiet — otwarta grupa, prelekcje, meeting.
+// Link do grupy na Facebooku: `grupaFacebook` w src/data/strona.ts
+import { grupaFacebook } from '../data/strona';
+import { jezyk } from '../lib/jezyk';
+
+const t = {
+  pl: {
+    nad: 'Inicjatywy',
+    tytul: 'Wspinanie to wspólnota',
+    wstep: 'Chcemy, żeby z tego, co budujemy w PAKa, korzystały też inne kobiety. Dlatego działamy również poza naszą kadrą.',
+    grupa: {
+      tytul: 'Otwarta grupa',
+      tekst: 'Prowadzimy grupę na Facebooku dla samodzielnych wspinaczek spoza kadry. Informujemy w niej o naszych wyjazdach — można do nas dołączyć i po prostu powspinać się razem z nami. To nie kurs ani szkolenie, tylko wspólne wspinanie.',
+      link: 'Dołącz do grupy →',
+    },
+    prelekcje: {
+      tytul: 'Prelekcje',
+      tekst: 'Opowiadamy o naszych wyjazdach i kobiecym wspinaniu. Wystąpiłyśmy m.in. na Krakowskim Festiwalu Górskim 2026 — chętnie odwiedzimy też kolejne festiwale i wydarzenia.',
+      link: 'Zaproś nas →',
+    },
+    meeting: {
+      termin: '30.07–1.08.2027',
+      tytul: 'Kobiecy meeting wspinaczkowy',
+      tekst: 'Weekend, który zbierze wspinaczki z całej Polski: wspólne wspinanie, warsztaty integracyjne i wieczorna impreza z DJ-ką. Chcemy, żeby nowe znajomości przerodziły się we wspólne wyjazdy.',
+      link: 'Dowiedz się więcej →',
+      opis: [
+        'Ile razy szukałyśmy partnerki do wspinania lub na wyprawę albo po prostu chciałyśmy poznać więcej dziewczyn, które dzielą tę samą pasję? Właśnie z takiej potrzeby powstał pomysł na kobiecy meeting wspinaczkowy! Chcemy zebrać w jednym miejscu wspinaczki z całej Polski, stworzyć okazję do wspólnego działania i przede wszystkim pomóc dziewczynom lepiej się poznać. Zależy nam, żeby znajomości nawiązane podczas spotkania nie kończyły się wraz z weekendem, ale przerodziły się we wspólne wspinanie, wyjazdy i wzajemne wsparcie.',
+        'To dla nas coś więcej niż kolejne wspinaczkowe wydarzenie. Chcemy podzielić się tym, co budujemy jako PAKa, i zrobić coś dobrego dla kobiecej społeczności wspinaczkowej. Wierzymy, że rozwój kobiecego wspinania to nie tylko coraz trudniejsze przejścia i sportowe osiągnięcia, ale też budowanie relacji, otwieranie nowych możliwości i zachęcanie kolejnych dziewczyn do wspólnego działania.',
+        'Meeting to weekend pełen wspólnego wspinania i okazji do integracji poza skałami. Po dniu spędzonym w skałach spotkamy się na warsztatach integracyjnych i imprezie z DJ-ką. Będzie czas na wspinanie, dobrą zabawę i nawiązywanie nowych znajomości.',
+      ],
+      wkrotce: 'Szczegóły wkrótce',
+      wkrotceTekst: 'Miejsce, program i zapisy ogłosimy na naszym Instagramie i Facebooku.',
+      zamknij: 'Zamknij',
+    },
+  },
+  en: {
+    nad: 'Initiatives',
+    tytul: 'Climbing is a community',
+    wstep: 'We want other women to benefit from what we’re building at PAKa too. That’s why we’re active beyond our own team.',
+    grupa: {
+      tytul: 'Open group',
+      tekst: 'We run a Facebook group for independent women climbers from outside the team. We post about our trips there — you can join us and simply climb with us. It’s not a course or training — just climbing together.',
+      link: 'Join the group →',
+    },
+    prelekcje: {
+      tytul: 'Talks',
+      tekst: 'We talk about our trips and women’s climbing. Among others, we gave a talk at the Kraków Mountain Festival 2026 — and we’d be glad to visit more festivals and events.',
+      link: 'Invite us →',
+    },
+    meeting: {
+      termin: '30.07–1.08.2027',
+      tytul: 'Women’s climbing meet',
+      tekst: 'A weekend bringing together women climbers from all over Poland: climbing together, team-building workshops and an evening party with a DJ. We hope new friendships will turn into shared trips.',
+      link: 'Find out more →',
+      opis: [
+        'How many times have we looked for a climbing partner or someone to go on an expedition with, or simply wanted to meet more women who share the same passion? That’s exactly where the idea for a women’s climbing meet came from! We want to bring together women climbers from all over Poland, create an opportunity to do things together and, above all, help them get to know each other. We hope the friendships made during the meet won’t end with the weekend, but will grow into climbing together, shared trips and mutual support.',
+        'For us, it’s more than just another climbing event. We want to share what we’re building as PAKa and do something good for the women’s climbing community. We believe that the growth of women’s climbing isn’t only about ever harder ascents and sporting achievements, but also about building relationships, opening up new opportunities and encouraging more women to get involved.',
+        'The meet is a weekend full of climbing together and chances to connect off the rock. After a day of climbing, we’ll get together for team-building workshops and a party with a DJ. There will be time for climbing, fun and making new friends.',
+      ],
+      wkrotce: 'Details coming soon',
+      wkrotceTekst: 'We’ll announce the venue, programme and registration on our Instagram and Facebook.',
+      zamknij: 'Close',
+    },
+  },
+}[jezyk(Astro.url)];
+
+const ikonaGrupa =
+  '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.8.4 5 2.7 5 5.5"/>';
+const ikonaPrelekcje = '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="m8 12 3-3 2 2 3-3"/>';
+---
+
+<section id="inicjatywy">
+  <div class="section-head">
+    <p class="eyebrow">{t.nad}</p>
+    <h2>{t.tytul}</h2>
+    <p>{t.wstep}</p>
+  </div>
+
+  <div class="ini-grid">
+    <article class="ini">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" set:html={ikonaGrupa} />
+      <h3>{t.grupa.tytul}</h3>
+      <p>{t.grupa.tekst}</p>
+      {grupaFacebook && <a class="ini-link" href={grupaFacebook} target="_blank" rel="noopener">{t.grupa.link}</a>}
+    </article>
+
+    <article class="ini">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" set:html={ikonaPrelekcje} />
+      <h3>{t.prelekcje.tytul}</h3>
+      <p>{t.prelekcje.tekst}</p>
+      <a class="ini-link" href="#kontakt">{t.prelekcje.link}</a>
+    </article>
+
+    <article class="ini wyrozniona">
+      <span class="ini-termin">{t.meeting.termin}</span>
+      <h3>{t.meeting.tytul}</h3>
+      <p>{t.meeting.tekst}</p>
+      <button type="button" class="ini-link ini-open">{t.meeting.link}</button>
+    </article>
+  </div>
+
+  <!-- okno z pełnym opisem meetingu, otwiera się po kliknięciu karty -->
+  <dialog class="ini-modal" aria-label={t.meeting.tytul}>
+    <button type="button" class="ini-close" aria-label={t.meeting.zamknij}>×</button>
+    <div class="ini-modal-body">
+      <span class="ini-termin">{t.meeting.termin}</span>
+      <h3>{t.meeting.tytul}</h3>
+      {t.meeting.opis.map((akapit) => <p>{akapit}</p>)}
+      <div class="ini-wkrotce">
+        <strong>{t.meeting.wkrotce}</strong>
+        <span>{t.meeting.wkrotceTekst}</span>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const okno = document.querySelector<HTMLDialogElement>('.ini-modal')!;
+  const karta = document.querySelector<HTMLElement>('.ini.wyrozniona')!;
+  karta.addEventListener('click', () => okno.showModal());
+  okno.addEventListener('click', (e) => {
+    e.stopPropagation();
+    // klik w przyciemnione tło zamyka okno
+    if (e.target === okno) {
+      const r = okno.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) okno.close();
+    }
+  });
+  okno.querySelector('.ini-close')!.addEventListener('click', () => okno.close());
+</script>
+
+<style>
+  #inicjatywy { background: var(--cream); }
+  .ini-grid {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px var(--odstep-sekcji);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+  }
+  .ini {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 2rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .ini svg { width: 30px; height: 30px; color: var(--pink-deep); }
+  .ini h3 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 500; }
+  .ini p { font-size: 0.93rem; color: var(--ink-soft); }
+  .ini-link { margin-top: auto; padding-top: 0.6rem; font-weight: 700; font-size: 0.85rem; color: var(--pink-deep); text-decoration: none; }
+  a.ini-link:hover { color: var(--pink); }
+  /* meeting — ciemna, wyróżniona karta */
+  .ini.wyrozniona { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .ini.wyrozniona h3 { color: var(--white); }
+  .ini.wyrozniona p { color: rgba(255, 255, 255, 0.78); }
+  .ini.wyrozniona { cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .ini.wyrozniona:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .ini.wyrozniona .ini-link { color: var(--pink); }
+  .ini-open { align-self: flex-start; background: none; border: 0; padding-left: 0; padding-right: 0; font-family: inherit; cursor: pointer; }
+  .ini.wyrozniona:hover .ini-open { color: var(--white); }
+  /* okno z opisem meetingu */
+  .ini-modal {
+    width: min(720px, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .ini-modal::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .ini-modal-body { padding: 2.4rem 2.4rem 2.2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .ini-modal h3 { font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 500; }
+  .ini-modal p { color: var(--ink-soft); }
+  .ini-modal .ini-termin { font-size: 0.85rem; letter-spacing: 0.1em; padding: 0.45rem 1rem; }
+  .ini-wkrotce {
+    margin-top: 0.4rem;
+    padding: 1rem 1.2rem;
+    border-left: 3px solid var(--pink);
+    background: var(--pink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .ini-wkrotce strong { color: var(--pink-deep); }
+  .ini-close {
+    position: sticky;
+    top: 0.7rem;
+    float: right;
+    margin: 0.7rem 0.7rem -3.1rem 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    border: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .ini-close:hover { background: var(--ink); color: var(--white); }
+  .ini-termin {
+    align-self: flex-start;
+    background: var(--pink);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 0.35rem 0.8rem;
+    border-radius: 99px;
+  }
+  @media (max-width: 900px) {
+    .ini-grid { grid-template-columns: 1fr; }
+    .ini { padding: 1.7rem 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .ini-modal { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border-radius: 0; }
+    .ini-modal-body { padding: 1.6rem 1.3rem 2rem; }
+  }
+</style>

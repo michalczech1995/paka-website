@@ -1,0 +1,149 @@
+---
+// Podstrona „Regulamin” (adres /regulamin). Tekst regulaminu jest w tablicy `paragrafy` poniżej.
+// Każdy paragraf: tytuł + lista punktów. Punkt może mieć podpunkty (`lista`) i dopisek po nich (`po`).
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import logoBiale from '../assets/logo-white.png';
+
+type Punkt = string | { tekst: string; lista: string[]; po?: string; lista2?: string[] };
+
+const paragrafy: { tytul: string; punkty: Punkt[] }[] = [
+  {
+    tytul: 'Cele i misja grupy',
+    punkty: [
+      'PAKa jest grupą działającą w ramach Polskiego Związku Alpinizmu (PZA), zrzeszającą kobiety o wysokich kompetencjach wspinaczkowych.',
+      'Celem grupy jest realizacja wymagających przejść górskich w zespołach kobiecych i stworzenie uczestniczkom warunków, które pozwolą im w pełni skupić się na ambitnych celach wspinaczkowych.',
+      'Grupa realizuje swoje cele poprzez wspólne wyjazdy, szkolenia oraz integrację środowiska wspinaczek.',
+    ],
+  },
+  {
+    tytul: 'Nabór',
+    punkty: [
+      'Nabór do grupy odbywa się raz w roku. Termin ogłaszany jest w mediach społecznościowych PAKi i PZA.',
+      'Kandydatka wysyła zgłoszenie na adres paka@pza.org.pl. Zgłoszenie zawiera opis motywacji, doświadczenia i dotychczasowych przejść.',
+      'Grupa nie określa sztywnych wymagań technicznych. Ocenie podlega całościowe doświadczenie górskie kandydatki, jej motywacja i postawa.',
+      'Decyzję o przyjęciu podejmują aktualne uczestniczki PAKi.',
+    ],
+  },
+  {
+    tytul: 'Obowiązki uczestniczki',
+    punkty: [
+      'Uczestniczka dba o formalności wymagane przez PZA, w szczególności o aktualne badania lekarskie.',
+      'Uczestniczka przestrzega regulaminów PZA i grupy, zasad Leave No Trace oraz przepisów dotyczących dostępu do terenów i ochrony przyrody.',
+      'Uczestniczka publikuje zdjęcia i opisy innych uczestniczek wyłącznie za ich zgodą.',
+      'Uczestniczka opisuje swoje przejścia zgodnie z faktami. Świadome zafałszowanie stylu przejścia stanowi naruszenie regulaminu.',
+    ],
+  },
+  {
+    tytul: 'Członkostwo',
+    punkty: [
+      'Status uczestniczki podlega ewaluacji co dwa lata.',
+      'Uczestniczka może w każdej chwili zrezygnować z udziału w grupie.',
+      {
+        tekst: 'Uczestniczki PAKi zastrzegają sobie prawo do usunięcia uczestniczki z grupy w przypadku:',
+        lista: [
+          'zaprzestania aktywnej działalności wspinaczkowej,',
+          'braku rozwoju wspinaczkowego, w tym braku przejść na miarę własnych możliwości i doświadczenia,',
+          'braku udziału w działaniach grupy,',
+        ],
+        po: 'o ile nie wynika to z uzasadnionej przyczyny (np. kontuzji lub choroby), a także w przypadku:',
+        lista2: [
+          'naruszenia zasad etycznych obowiązujących w środowisku górskim lub zasad przyjętych w grupie,',
+          'działania na szkodę grupy lub zagrażania bezpieczeństwu innych uczestniczek.',
+        ],
+      },
+    ],
+  },
+  {
+    tytul: 'Postanowienia końcowe',
+    punkty: ['Regulamin wchodzi w życie z dniem [data].'],
+  },
+];
+---
+
+<Layout title="Regulamin — PAKa" description="Regulamin grupy PAKa — Polski Alpinizm Kobiecy, działającej w ramach Polskiego Związku Alpinizmu.">
+  <header class="reg-top">
+    <a href="/" class="reg-logo" aria-label="PAKa — strona główna">
+      <Image src={logoBiale} alt="PAKa" height={44} />
+    </a>
+    <a href="/" class="reg-back">← Wróć na stronę główną</a>
+  </header>
+
+  <main class="reg">
+    <span class="eyebrow">Dokumenty</span>
+    <h1>Regulamin Grupy Polskiego Alpinizmu Kobiecego <em>(PAKa)</em></h1>
+
+    {
+      paragrafy.map((p, i) => (
+        <section>
+          <h2>
+            <span>§ {i + 1}.</span> {p.tytul}
+          </h2>
+          <ol>
+            {p.punkty.map((pk) =>
+              typeof pk === 'string' ? (
+                <li>{pk}</li>
+              ) : (
+                <li>
+                  {pk.tekst}
+                  <ul>
+                    {pk.lista.map((x) => (
+                      <li>{x}</li>
+                    ))}
+                  </ul>
+                  {pk.po && <p>{pk.po}</p>}
+                  {pk.lista2 && (
+                    <ul>
+                      {pk.lista2.map((x) => (
+                        <li>{x}</li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ),
+            )}
+          </ol>
+        </section>
+      ))
+    }
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .reg-top {
+    background: var(--ink);
+    padding: 0.9rem 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .reg-logo img { height: 34px; width: auto; }
+  .reg-back { color: var(--white); text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: color 0.15s; }
+  .reg-back:hover { color: var(--pink); }
+
+  .reg {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--odstep-sekcji) 24px;
+  }
+  .reg h1 { font-size: clamp(2rem, 4.5vw, 2.9rem); margin: 0.6rem 0 2.6rem; }
+  .reg section { padding: 1.6rem 0; border-top: 1px solid var(--line); }
+  .reg h2 { font-size: 1.45rem; margin-bottom: 1rem; }
+  .reg h2 span { color: var(--pink); }
+  .reg ol { margin: 0; padding-left: 1.4rem; list-style: decimal; color: var(--ink-soft); }
+  .reg ol > li { margin-bottom: 0.6rem; padding-left: 0.3rem; }
+  .reg ol > li::marker { color: var(--pink-deep); font-weight: 700; }
+  .reg ul { list-style: disc; padding-left: 1.3rem; margin: 0.5rem 0; }
+  .reg ul li { margin-bottom: 0.3rem; }
+  .reg ul li::marker { color: var(--pink); }
+  .reg p { margin: 0.4rem 0; }
+
+  @media (max-width: 600px) {
+    .reg-back { font-size: 0.78rem; }
+    .reg h2 { font-size: 1.25rem; }
+  }
+</style>

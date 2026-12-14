@@ -3,7 +3,7 @@ tytul: "Kurs pierwszej pomocy"
 rok: 2026
 kolejnosc: 4
 status: "zrealizowana"
-etykieta: "Szkolenie · październik 2026"
+etykieta: "Październik 2026"
 zdjecia:
   - plik: "./pierwsza-pomoc-1.jpg"
     opis: "Uczestniczki kursu z certyfikatami, instruktorem i fantomem do resuscytacji na jesiennej łące"

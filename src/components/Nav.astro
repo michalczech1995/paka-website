@@ -8,14 +8,14 @@ import { faq } from '../data/faq';
 const lang = jezyk(Astro.url);
 const t = {
   pl: {
-    linki: ['O nas', 'Uczestniczki', 'Wyjazdy', 'Sponsoring', 'FAQ', 'Kontakt'],
+    linki: ['O nas', 'Uczestniczki', 'Wyjazdy', 'Inicjatywy', 'Sponsoring', 'FAQ', 'Kontakt'],
     sponsor: 'Zostań sponsorem',
     naGore: 'PAKa — przejdź na górę strony',
     zmienJezyk: 'Wybór języka',
     menu: 'Menu',
   },
   en: {
-    linki: ['About', 'Team', 'Trips', 'Sponsorship', 'FAQ', 'Contact'],
+    linki: ['About', 'Team', 'Trips', 'Initiatives', 'Sponsorship', 'FAQ', 'Contact'],
     sponsor: 'Become a sponsor',
     naGore: 'PAKa — back to top',
     zmienJezyk: 'Language',
@@ -23,7 +23,7 @@ const t = {
   },
 }[lang];
 // „FAQ” pokazuje się w menu tylko wtedy, gdy są pytania w src/data/faq.ts
-const kotwice = ['#o-nas', '#uczestniczki', '#wyprawy', '#sponsoring', '#faq', '#kontakt'];
+const kotwice = ['#o-nas', '#uczestniczki', '#wyprawy', '#inicjatywy', '#sponsoring', '#faq', '#kontakt'];
 const linki = kotwice.map((href, i) => ({ href, tekst: t.linki[i] })).filter((l) => l.href !== '#faq' || faq.length > 0);
 ---
 

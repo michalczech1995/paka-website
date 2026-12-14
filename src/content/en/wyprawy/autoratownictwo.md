@@ -1,6 +1,6 @@
 ---
-tytul: "Self-rescue course, Będkowice"
-etykieta: "Training · March 2026"
+tytul: "Self-rescue course"
+etykieta: "March 2026"
 opisyZdjec:
   - "A participant practising rope techniques on the rock"
   - "Participants training on a limestone tower"

@@ -1,6 +1,6 @@
 ---
 tytul: "First aid course"
-etykieta: "Training · October 2026"
+etykieta: "October 2026"
 opisyZdjec:
   - "Course participants with certificates, the instructor and a CPR manikin in an autumn meadow"
   - "A participant practising chest compressions on a manikin"

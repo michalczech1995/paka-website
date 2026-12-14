@@ -28,6 +28,14 @@ export const faq = [
       'We want to climb in some of the world’s most exciting climbing destinations — including Kyrgyzstan, the USA, Morocco, Jordan and Peru. Just as important to us is constantly developing our skills and training, so we can go after ever more ambitious goals safely and with confidence.\n\nYou’ll find our detailed plans for the coming year in the “Trips & training” section, under the next year’s tab.',
   },
   {
+    pytanie: 'Czy organizujecie wydarzenia otwarte, np. warsztaty albo prelekcje?',
+    odpowiedz:
+      'Często pojawiamy się na festiwalach górskich i wspinaczkowych — tam najłatwiej nas spotkać, posłuchać o naszych wyjazdach i porozmawiać. W 2026 roku miałyśmy prelekcję na Krakowskim Festiwalu Górskim. Własnych warsztatów na razie nie organizujemy.\n\nPracujemy za to nad kobiecym meetingiem wspinaczkowym, który planujemy na lato 2027. Chcemy zebrać w jednym miejscu wspinaczki z całej Polski i pomóc im się poznać — tak, żeby nowe znajomości przerodziły się we wspólne wspinanie i wyjazdy. Czeka nas weekend wspinania w skałach, a wieczorem impreza z DJ-ką i warsztaty integracyjne. Szczegóły ogłosimy na naszym Instagramie i Facebooku.',
+    pytanieEn: 'Do you organise open events, such as workshops or talks?',
+    odpowiedzEn:
+      'You’ll often find us at mountain and climbing festivals — that’s the easiest place to meet us, hear about our trips and have a chat. In 2026 we gave a talk at the Kraków Mountain Festival. We don’t run our own workshops at the moment.\n\nWhat we are working on is a women’s climbing meet, planned for summer 2027. We want to bring together women climbers from all over Poland and help them get to know each other — so that new friendships turn into shared climbing and trips. Expect a weekend of climbing on the rock, followed by a party with a DJ and team-building workshops in the evening. We’ll announce the details on our Instagram and Facebook.',
+  },
+  {
     pytanie: 'Jak wygląda współpraca ze sponsorem i co firma dostaje w zamian?',
     odpowiedz:
       'Każdą współpracę ustalamy indywidualnie — zaczynamy od rozmowy o tym, czego potrzebuje Twoja firma i jak możemy się wzajemnie wspierać.\n\nW zamian oferujemy przede wszystkim widoczność: logo i obecność marki podczas naszych wyjazdów, szkoleń i wydarzeń. Dzielimy się też treściami — zdjęciami, relacjami i materiałami z naszych wspinaczkowych działań, które możesz wykorzystać w swojej komunikacji. Oznaczamy partnerów w naszych mediach społecznościowych i chętnie prowadzimy wspólną komunikację.\n\nWsparcie może mieć różną formę — finansową, sprzętową lub merytoryczną. Jesteśmy też otwarte na wspólne projekty i inicjatywy wykraczające poza klasyczny sponsoring.',
@@ -52,7 +60,7 @@ export const faq = [
       'Absolutely! Every kind of support means a lot to us — climbing and outdoor gear, one-off support for a specific trip or training course, or help with expertise and organisation.\n\nGet in touch — together we’ll find the form of partnership that works best for both sides.',
   },
   {
-    pytanie: 'Jak skontaktować się z PAKa w sprawach medialnych?',
+    pytanie: 'Jak skontaktować się z PAKą w sprawach medialnych?',
     odpowiedz:
       'Bardzo się cieszymy, że chcesz o nas napisać! Najlepiej skontaktuj się z nami mailowo — paka@pza.org.pl — albo przez Instagram @paka_pza. Chętnie opowiemy o naszych wyjazdach i celach.',
     pytanieEn: 'How can I contact PAKa about media enquiries?',
