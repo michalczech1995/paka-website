@@ -54,7 +54,7 @@ const t = {
   }
   /* zdjęcie dopasowuje się do wysokości sekcji (jest przycinane, nie rozciąga strony) */
   .hero-media { position: relative; overflow: hidden; min-height: 340px; }
-  .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 85%; }
+  .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 63%; } /* tak, żeby na dużych monitorach nie ucinało kasku */
   .hero-media::after {
     content: '';
     position: absolute;

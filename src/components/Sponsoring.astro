@@ -120,7 +120,7 @@ const t = en
   .next-step a { color: var(--white); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
   .next-step a:hover { color: var(--ink); }
   .wsp-zdjecie { position: relative; overflow: hidden; min-height: 320px; }
-  .wsp-zdjecie img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 65%; }
+  .wsp-zdjecie img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 22%; } /* kadr na twarz i tułów — na szerokich ekranach nie ucina głowy */
   @media (max-width: 900px) {
     .wsp { grid-template-columns: 1fr; }
     .wsp-zdjecie { order: -1; min-height: 280px; }
