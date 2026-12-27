@@ -6,11 +6,11 @@ zdjecie: "./renia-bielanska.jpg"
 opisZdjecia: "Renia Bielańska podczas skiturowej wyprawy w górach"
 cytat: "Góry od zawsze były moim domem."
 wyroznionaDroga:
-  nazwa: "Directe de Capucin"
-  opis: "6c+/7a, 350 m — Alpy, Francja"
+  nazwa: "Tetno tette a canette"
+  opis: "7c OS — Sycylia, Włochy"
 tytulPrzejsc: "Jej przejścia"
 przejscia:
-  - "Directe de Capucin 6c+/7a, 350 m, Grand Capucin, Alpy, Francja"
+  - "Tetno tette a canette 7c OS, Sycylia, Włochy"
   - "Gelbe Mauer 7a+/7b, 320 m, Cima Piccola, Dolomity, Włochy"
   - "Matrix IX-, 100 m, Kościelec, Tatry"
 ---
