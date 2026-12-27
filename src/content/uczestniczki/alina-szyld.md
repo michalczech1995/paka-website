@@ -1,6 +1,6 @@
 ---
 imie: "Alina Szyld"
-kolejnosc: 14
+kolejnosc: 15
 rola: "Chemiczka · współtwórczyni marki dla wspinaczy"
 zdjecie: "./alina-szyld.jpg"
 opisZdjecia: "Alina Szyld podczas wspinaczki na skałkach"

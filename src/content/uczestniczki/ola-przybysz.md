@@ -1,6 +1,6 @@
 ---
 imie: "Ola Przybysz"
-kolejnosc: 12
+kolejnosc: 13
 rola: "Fizyczka · współwłaścicielka ściany w Szanghaju"
 zdjecie: "./ola-przybysz.jpg"
 opisZdjecia: "Ola Przybysz w czerwonej kurtce podczas wspinaczki"

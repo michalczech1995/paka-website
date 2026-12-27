@@ -1,6 +1,6 @@
 ---
 imie: "Anna Mysza"
-kolejnosc: 9
+kolejnosc: 10
 rola: "Instruktorka sportu i trenerka wspinania"
 zdjecie: "./anna-mysza.jpg"
 opisZdjecia: "Anna Mysza stojąca na skalnej półce nad doliną"

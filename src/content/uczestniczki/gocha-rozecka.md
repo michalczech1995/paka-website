@@ -1,6 +1,6 @@
 ---
 imie: "Gocha Różecka"
-kolejnosc: 13
+kolejnosc: 14
 rola: "Geodetka i rękodzielniczka"
 zdjecie: "./gocha-rozecka.jpg"
 opisZdjecia: "Gocha Różecka uśmiechnięta na tle Dolomitów"

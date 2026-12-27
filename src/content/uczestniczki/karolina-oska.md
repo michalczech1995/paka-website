@@ -1,6 +1,6 @@
 ---
 imie: "Karolina Ośka"
-kolejnosc: 10
+kolejnosc: 11
 rola: "Wspinaczka wielkościanowa i DJ-ka"
 zdjecie: "./karolina-oska.jpg"
 opisZdjecia: "Karolina Ośka w kasku przy skale"
