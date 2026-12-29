@@ -19,6 +19,11 @@
   /* jeden wspólny odstęp nad i pod treścią każdej sekcji — dzięki temu wszędzie jest równo */
   --odstep-sekcji: clamp(3.2rem, 6vw, 5rem);
 
+  /* wysokość górnego menu — sekcje po kliknięciu w menu zatrzymują się dokładnie pod nim */
+  --wys-menu: 60px;
+  /* wysokość ekranu pod menu */
+  --ekran: calc(100svh - var(--wys-menu));
+
   --font-serif: 'Fraunces', Georgia, serif;
   --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -27,7 +32,7 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--wys-menu); }
 
 body {
   background: var(--white);
@@ -55,6 +60,19 @@ p { margin: 0; }
 a { color: inherit; }
 ul { margin: 0; padding: 0; list-style: none; }
 section { position: relative; }
+
+/* ---------- Sekcje na cały ekran ----------
+   Po kliknięciu w menu sekcja wypełnia cały ekran pod menu — na telefonie, tablecie i komputerze.
+   Jeśli treści jest więcej, sekcja jest po prostu wyższa. */
+#wyprawy, #inicjatywy, #sponsoring, #faq { min-height: var(--ekran); }
+/* kontakt razem ze stopką (min. ok. 81 px) zajmuje cały ekran */
+#kontakt { min-height: calc(var(--ekran) - 81px); }
+/* „O nas”: różowy pasek z liczbami (min. ok. 130 px) + pierwszy blok ze zdjęciem = cały ekran */
+#kim-jestesmy .split { min-height: calc(var(--ekran) - 130px); }
+/* treść na środku wysokości, gdy ekran jest wyższy niż treść (okienka „dialog” mają własny rozmiar) */
+#wyprawy, #inicjatywy, #faq { display: flex; flex-direction: column; justify-content: center; }
+#wyprawy > :not(dialog), #inicjatywy > :not(dialog), #faq > :not(dialog) { width: 100%; }
+#sponsoring .wsp-tekst, #kontakt .contact-text, #kim-jestesmy .split-text { justify-content: center; }
 
 /* ---------- Mały nagłówek nad tytułem sekcji ---------- */
 .eyebrow {
