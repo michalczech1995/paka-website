@@ -1,6 +1,6 @@
 ---
 imie: "Ilona Podlecka"
-kolejnosc: 12
+kolejnosc: 13
 rola: "Przewodniczka tatrzańska III klasy"
 zdjecie: "./ilona-podlecka.jpg"
 opisZdjecia: "Ilona Podlecka na szczycie Mnicha w Tatrach"

@@ -1,6 +1,6 @@
 ---
 imie: "Ida Kupś"
-kolejnosc: 9
+kolejnosc: 10
 rola: "18 lat wspinania · pasja: bioinformatyka"
 zdjecie: "./ida-kups.jpg"
 opisZdjecia: "Ida Kupś sięgająca po chwyt na skale"

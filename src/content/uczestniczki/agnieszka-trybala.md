@@ -1,6 +1,6 @@
 ---
 imie: "Agnieszka Trybała"
-kolejnosc: 16
+kolejnosc: 17
 zdjecie: "./agnieszka-trybala.jpg"
 opisZdjecia: "Agnieszka Trybała w kasku i okularach przeciwsłonecznych macha ręką ze stromej granitowej płyty na tle granatowego nieba"
 cytat: "Lubię długie drogi, dzikie ściany, górskie ekspozycje i przygodę."
